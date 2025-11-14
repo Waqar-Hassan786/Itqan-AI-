@@ -1,6 +1,6 @@
 # Itqan AI (إتقان AI) - Real-Time Quran Recitation & Tajweed Analyzer
 
-![Itqan AI Screenshot](result-image.png)
+![Itqan AI Screenshot]([result-image.png](https://github.com/Waqar-Hassan786/Itqan-AI-/blob/main/result-image/result-image.jpg))
 
 **Itqan AI is a state-of-the-art web application designed to help users perfect their Quran recitation (Tilawah) by providing real-time, word-by-word feedback on their pronunciation and Tajweed rules. Using a sophisticated pipeline of AI models, it listens to your recitation, transcribes it, and meticulously analyzes it for accuracy.**
 
