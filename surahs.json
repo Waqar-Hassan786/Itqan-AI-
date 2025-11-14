@@ -1,0 +1,255 @@
+{
+  "1": {
+    "name": "Al-Fatiha",
+    "ayahs": {
+      "1": {
+        "text_harkat": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+        "end_word_simple": "الرحيم",
+        "words": [
+          { "harkat": "بِسْمِ", "simple": "بسم" },
+          { "harkat": "ٱللَّهِ", "simple": "الله" },
+          { "harkat": "ٱلرَّحْمَـٰنِ", "simple": "الرحمن" },
+          { "harkat": "ٱلرَّحِيمِ", "simple": "الرحيم" }
+        ]
+      },
+      "2": {
+        "text_harkat": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ",
+        "end_word_simple": "العالمين",
+        "words": [
+          { "harkat": "ٱلْحَمْدُ", "simple": "الحمد" },
+          { "harkat": "لِلَّهِ", "simple": "لله" },
+          { "harkat": "رَبِّ", "simple": "رب" },
+          { "harkat": "ٱلْعَـٰلَمِينَ", "simple": "العالمين" }
+        ]
+      },
+      "3": {
+        "text_harkat": "ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+        "end_word_simple": "الرحيم",
+        "words": [
+          { "harkat": "ٱلرَّحْمَـٰنِ", "simple": "الرحمن" },
+          { "harkat": "ٱلرَّحِيمِ", "simple": "الرحيم" }
+        ]
+      },
+      "4": {
+        "text_harkat": "مَـٰلِكِ يَوْمِ ٱلدِّينِ",
+        "end_word_simple": "الدين",
+        "words": [
+          { "harkat": "مَـٰلِكِ", "simple": "ملك" },
+          { "harkat": "يَوْمِ", "simple": "يوم" },
+          { "harkat": "ٱلدِّينِ", "simple": "الدين" }
+        ]
+      },
+      "5": {
+        "text_harkat": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+        "end_word_simple": "نستعين",
+        "words": [
+          { "harkat": "إِيَّاكَ", "simple": "اياك" },
+          { "harkat": "نَعْبُدُ", "simple": "نعبد" },
+          { "harkat": "وَإِيَّاكَ", "simple": "واياك" },
+          { "harkat": "نَسْتَعِينُ", "simple": "نستعين" }
+        ]
+      },
+      "6": {
+        "text_harkat": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+        "end_word_simple": "المستقيم",
+        "words": [
+          { "harkat": "ٱهْدِنَا", "simple": "اهدنا" },
+          { "harkat": "ٱلصِّرَٰطَ", "simple": "الصراط" },
+          { "harkat": "ٱلْمُسْتَقِيمَ", "simple": "المستقيم" }
+        ]
+      },
+      "7": {
+        "text_harkat": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
+        "end_word_simple": "الضالين",
+        "words": [
+          { "harkat": "صِرَٰطَ", "simple": "صراط" },
+          { "harkat": "ٱلَّذِينَ", "simple": "الذين" },
+          { "harkat": "أَنْعَمْتَ", "simple": "انعمت" },
+          { "harkat": "عَلَيْهِمْ", "simple": "عليهم" },
+          { "harkat": "غَيْرِ", "simple": "غير" },
+          { "harkat": "ٱلْمَغْضُوبِ", "simple": "المغضوب" },
+          { "harkat": "عَلَيْهِمْ", "simple": "عليهم" },
+          { "harkat": "وَلَا", "simple": "ولا" },
+          { "harkat": "ٱلضَّآلِّينَ", "simple": "الضالين" }
+        ]
+      }
+    }
+  },
+  "2": {
+    "name": "Al-Kawthar",
+    "ayahs": {
+      "1": {
+        "text_harkat": "إِنَّا أَعْطَيْنَاكَ ٱلْكَوْثَرَ",
+        "end_word_simple": "الكوثر",
+        "words": [
+          { "harkat": "إِنَّا", "simple": "انا" },
+          { "harkat": "أَعْطَيْنَاكَ", "simple": "اعطيناك" },
+          { "harkat": "ٱلْكَوْثَرَ", "simple": "الكوثر" }
+        ]
+      },
+      "2": {
+        "text_harkat": "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ",
+        "end_word_simple": "انحر",
+        "words": [
+          { "harkat": "فَصَلِّ", "simple": "فصل" },
+          { "harkat": "لِرَبِّكَ", "simple": "لربك" },
+          { "harkat": "وَٱنْحَرْ", "simple": "وانحر" }
+        ]
+      },
+      "3": {
+        "text_harkat": "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ",
+        "end_word_simple": "الابتر",
+        "words": [
+          { "harkat": "إِنَّ", "simple": "ان" },
+          { "harkat": "شَانِئَكَ", "simple": "شانئك" },
+          { "harkat": "هُوَ", "simple": "هو" },
+          { "harkat": "ٱلْأَبْتَرُ", "simple": "الابتر" }
+        ]
+      }
+    }
+  },
+  "3": {
+    "name": "Al-Ikhlas",
+    "ayahs": {
+      "1": {
+        "text_harkat": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+        "end_word_simple": "احد",
+        "words": [
+          { "harkat": "قُلْ", "simple": "قل" },
+          { "harkat": "هُوَ", "simple": "هو" },
+          { "harkat": "ٱللَّهُ", "simple": "الله" },
+          { "harkat": "أَحَدٌ", "simple": "احد" }
+        ]
+      },
+      "2": {
+        "text_harkat": "ٱللَّهُ ٱلصَّمَدُ",
+        "end_word_simple": "الصمد",
+        "words": [
+          { "harkat": "ٱللَّهُ", "simple": "الله" },
+          { "harkat": "ٱلصَّمَدُ", "simple": "الصمد" }
+        ]
+      },
+      "3": {
+        "text_harkat": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+        "end_word_simple": "يولد",
+        "words": [
+          { "harkat": "لَمْ", "simple": "لم" },
+          { "harkat": "يَلِدْ", "simple": "يلد" },
+          { "harkat": "وَلَمْ", "simple": "ولم" },
+          { "harkat": "يُولَدْ", "simple": "يولد" }
+        ]
+      },
+      "4": {
+        "text_harkat": "وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",
+        "end_word_simple": "احد",
+        "words": [
+          { "harkat": "وَلَمْ", "simple": "ولم" },
+          { "harkat": "يَكُن", "simple": "يكن" },
+          { "harkat": "لَّهُ", "simple": "له" },
+          { "harkat": "كُفُوًا", "simple": "كفوا" },
+          { "harkat": "أَحَدٌ", "simple": "احد" }
+        ]
+      }
+    }
+  },
+  "4": {
+    "name": "Al-Falaq",
+    "ayahs": {
+      "1": {
+        "text_harkat": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
+        "end_word_simple": "الفلق",
+        "words": [
+          { "harkat": "قُلْ", "simple": "قل" },
+          { "harkat": "أَعُوذُ", "simple": "اعوذ" },
+          { "harkat": "بِرَبِّ", "simple": "برب" },
+          { "harkat": "ٱلْفَلَقِ", "simple": "الفلق" }
+        ]
+      },
+      "2": {
+        "text_harkat": "مِن شَرِّ مَا خَلَقَ",
+        "end_word_simple": "خلق",
+        "words": [
+          { "harkat": "مِن", "simple": "من" },
+          { "harkat": "شَرِّ", "simple": "شر" },
+          { "harkat": "مَا", "simple": "ما" },
+          { "harkat": "خَلَقَ", "simple": "خلق" }
+        ]
+      },
+      "3": {
+        "text_harkat": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+        "end_word_simple": "وقب",
+        "words": [
+          { "harkat": "وَمِن", "simple": "ومن" },
+          { "harkat": "شَرِّ", "simple": "شر" },
+          { "harkat": "غَاسِقٍ", "simple": "غاسق" },
+          { "harkat": "إِذَا", "simple": "اذا" },
+          { "harkat": "وَقَبَ", "simple": "وقب" }
+        ]
+      },
+      "4": {
+        "text_harkat": "وَمِن شَرِّ ٱلنَّفَّـٰثَاتِ فِي ٱلْعُقَدِ",
+        "end_word_simple": "العقد",
+        "words": [
+          { "harkat": "وَمِن", "simple": "ومن" },
+          { "harkat": "شَرِّ", "simple": "شر" },
+          { "harkat": "ٱلنَّفَّـٰثَاتِ", "simple": "النفاثات" },
+          { "harkat": "فِي", "simple": "في" },
+          { "harkat": "ٱلْعُقَدِ", "simple": "العقد" }
+        ]
+      },
+      "5": {
+        "text_harkat": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+        "end_word_simple": "حسد",
+        "words": [
+          { "harkat": "وَمِن", "simple": "ومن" },
+          { "harkat": "شَرِّ", "simple": "شر" },
+          { "harkat": "حَاسِدٍ", "simple": "حاسد" },
+          { "harkat": "إِذَا", "simple": "اذا" },
+          { "harkat": "حَسَدَ", "simple": "حسد" }
+        ]
+      }
+    }
+  },
+  "6": {
+    "name": "An-Nasr",
+    "ayahs": {
+      "1": {
+        "text_harkat": "إِذَا جَاءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ",
+        "end_word_simple": "الفتح",
+        "words": [
+          { "harkat": "إِذَا", "simple": "اذا" },
+          { "harkat": "جَاءَ", "simple": "جاء" },
+          { "harkat": "نَصْرُ", "simple": "نصر" },
+          { "harkat": "ٱللَّهِ", "simple": "الله" },
+          { "harkat": "وَٱلْفَتْحُ", "simple": "والفتح" }
+        ]
+      },
+      "2": {
+        "text_harkat": "وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِي دِينِ ٱللَّهِ أَفْوَاجًا",
+        "end_word_simple": "افواج",
+        "words": [
+          { "harkat": "وَرَأَيْتَ", "simple": "ورأيت" },
+          { "harkat": "ٱلنَّاسَ", "simple": "الناس" },
+          { "harkat": "يَدْخُلُونَ", "simple": "يدخلون" },
+          { "harkat": "فِي", "simple": "في" },
+          { "harkat": "دِينِ", "simple": "دين" },
+          { "harkat": "ٱللَّهِ", "simple": "الله" },
+          { "harkat": "أَفْوَاجًا", "simple": "افواج" }
+        ]
+      },
+      "3": {
+        "text_harkat": "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا",
+        "end_word_simple": "تواب",
+        "words": [
+          { "harkat": "فَسَبِّحْ", "simple": "فسبح" },
+          { "harkat": "بِحَمْدِ", "simple": "بحمد" },
+          { "harkat": "رَبِّكَ", "simple": "ربك" },
+          { "harkat": "وَٱسْتَغْفِرْهُ", "simple": "واستغفره" },
+          { "harkat": "إِنَّهُ", "simple": "انه" },
+          { "harkat": "كَانَ", "simple": "كان" },
+          { "harkat": "تَوَّابًا", "simple": "تواب" }
+        ]
+      }
+    }
+  }
+}

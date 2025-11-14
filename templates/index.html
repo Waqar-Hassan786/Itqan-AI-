@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Quran Tajweed Analyzer</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        font-family: "Amiri Quran", serif;
+        direction: rtl;
+        min-height: 100vh;
+      }
+
+      .container-main {
+        max-width: 75vw;
+        margin-top: 20px;
+        min-height: 60vh;
+      }
+
+      .card-custom {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        border: none;
+      }
+
+      .card-custom .card-body {
+        padding: 30px;
+      }
+
+      .surah-title {
+        font-size: 5vh;
+        color: #2c3e50;
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: bold;
+      }
+
+      .surah-container {
+        font-size: 28px;
+        line-height: 2.8;
+        padding: 30px;
+        background: #f8f9fa;
+        border: 2px solid #e0e0e0;
+        border-radius: 12px;
+        text-align: justify;
+        direction: rtl;
+        min-height: 400px;
+      }
+      .surah-container h3 {
+        font-size: 3.7vh;
+      }
+
+      #ayah-text-body {
+        font-size: 5vh;
+        line-height: 2.8;
+        transition: all 0.7s ease;
+        text-align: justify;
+      }
+
+      /* REPLACED .ayah-group with .ayah-span for inline display */
+      .ayah-span {
+        width: auto;
+        max-height: 70vh;
+        padding: 5px 8px;
+        border-radius: 8px;
+        text-wrap: wrap;
+      }
+
+      .ayah-span.active-ayah {
+        background-color: #e3f2fd;
+      }
+
+      .ayah-span.completed-ayah {
+        background-color: #e8f5e9;
+      }
+
+      .ayah-number {
+        display: inline-block;
+        background: #667eea;
+        color: white;
+        border-radius: 50%;
+        width: 4.6vh;
+        height: 4.6vh;
+        text-align: center;
+        font-weight: bold;
+        font-size: 2.7vh;
+        margin: 0 5px; /* Spacing for the number */
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        padding-bottom: 6px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 2rem;
+        flex-wrap: wrap;
+        border: 1px solid grey;
+        padding: 20px 0px;
+        border-radius: 20px;
+      }
+
+      .btn-custom {
+        border-radius: 25px;
+        padding: 10px 30px;
+        font-size: 2.5vh;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        border: none;
+        position: relative;
+        z-index: 9;
+        overflow: hidden;
+        background-color: transparent;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.5s ease;
+      }
+      .btn-custom p {
+        margin: 0;
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding-bottom: 5px;
+      }
+      .btn-custom::after {
+        content: "";
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1;
+        transform: translateY(101%);
+        transition: all 0.5s ease;
+      }
+      .btn-success-custom:hover::after {
+        transform: translateY(0%);
+      }
+      .btn-danger-custom:hover::after {
+        transform: translateY(0%);
+      }
+      .btn-reset-custom:hover::after {
+        transform: translateY(0%);
+      }
+      .btn-custom:hover {
+        color: white;
+      }
+      .btn-success-custom::after {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+
+      .btn-danger-custom::after {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+      }
+      .btn-reset-custom::after {
+        background-color: #2c3e50;
+        color: white;
+      }
+
+      .stats-box {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 15px;
+        text-align: center;
+      }
+
+      .stats-item {
+        display: inline-block;
+        margin: 0 20px;
+      }
+
+      .stats-label {
+        font-size: 14px;
+        opacity: 0.9;
+        display: block;
+      }
+
+      .stats-value {
+        font-size: 32px;
+        font-weight: bold;
+        display: block;
+      }
+
+      .progress-info {
+        text-align: center;
+        margin: 20px 0;
+        padding: 15px;
+        background: #f0f0f0;
+        border-radius: 8px;
+        font-size: 16px;
+      }
+
+      .word-speaking {
+        background-color: #d3d3d3 !important;
+        animation: pulse 0.5s;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          background-color: #d3d3d3;
+        }
+        50% {
+          background-color: #a9a9a9;
+        }
+      }
+
+      .toast-custom {
+        border-radius: 8px;
+        padding: 10px;
+        font-weight: 500;
+      }
+      .toast-main-text{
+        border-radius: 8px;
+        font-weight: 500;
+        font-size: 2.4vh;
+        text-align: center;
+        padding-top: 10px;
+        margin-left: 15px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container container-main">
+      <div class="card card-custom">
+        <div class="card-body">
+          <h2 class="surah-title">📖 Tajweed Analyzer</h2>
+
+          <div id="surah-container" class="surah-container">
+            <h3 style="text-align: center; color: #667eea; margin-bottom: 20px">
+              {{ surah_data.name }}
+            </h3>
+
+            <div id="ayah-text-body">
+              {% for ayah_num, ayah_data in surah_data.ayahs.items() %}
+              <span
+                class="ayah-span"
+                id="ayah-span-{{ ayah_num }}"
+                data-ayah-num="{{ ayah_num }}"
+              >
+                {{ ayah_data.text_harkat }}
+                <span class="ayah-number">{{ ayah_num }}</span>
+              </span>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="progress-info" id="progress-info" style="display: none">
+            <strong>Now Reciting:</strong>
+            <span id="ayah-progress">Ayah 1</span> | <strong>Queue:</strong>
+            <span id="queue-info">0</span> | <strong>Processing:</strong>
+            <span id="processing-info">0</span>
+          </div>
+
+          <div id="stats-display" class="stats-box" style="display: none">
+            <div class="stats-item">
+              <span class="stats-label">📊 Accuracy</span>
+              <span class="stats-value" id="accuracy-value">0</span
+              ><span style="font-size: 20px">%</span>
+            </div>
+            <div class="stats-item">
+              <span class="stats-label">✅ Correct</span>
+              <span class="stats-value" id="correct-value">0</span>
+            </div>
+            <div class="stats-item">
+              <span class="stats-label">📝 Total</span>
+              <span class="stats-value" id="total-value">0</span>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button
+              id="start-btn"
+              onclick="manager.start()"
+              class="btn btn-custom btn-success-custom"
+            >
+              <p>🎙️ Start Reciting</p>
+            </button>
+            <button
+              id="finish-btn"
+              onclick="manager.finish()"
+              class="btn btn-custom btn-danger-custom"
+              disabled
+            >
+              <p>⏹️ Finish</p>
+            </button>
+            <button
+              onclick="location.reload()"
+              class="btn btn-custom btn-reset-custom"
+            >
+              <p>♻️ Reset</p>
+            </button>
+          </div>
+
+          <div id="status-area" class="text-center my-4" style="display: none">
+            <div class="spinner-border" style="color: #667eea"></div>
+            <div
+              id="status-message"
+              class="mt-3"
+              style="color: #2c3e50; font-size: 16px"
+            >
+              Processing...
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="position-fixed top-0 end-0 p-3" style="z-index: 1050">
+      <div
+        id="toastAlert"
+        class="toast align-items-center text-white border-0 toast-custom"
+        role="alert"
+      >
+        <div class="d-flex">
+          <div class="toast-body" id="toastMessage"></div>
+          <button
+            type="button"
+            class="btn-close btn-close-white me-2 m-auto"
+            data-bs-dismiss="toast"
+          ></button>
+          <p class="toast-main-text"></p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ========================================
+      // QUEUE SYSTEM
+      // ========================================
+      class AyahQueue {
+        constructor() {
+          this.queue = [];
+          this.processing = new Map();
+          this.maxConcurrent = 3;
+        }
+
+        add(ayahNum, audioBlob, ayahText) {
+          this.queue.push({ ayahNum, audioBlob, ayahText });
+          this.process();
+        }
+
+        process() {
+          while (this.queue.length > 0 && this.processing.size < this.maxConcurrent) {
+            const item = this.queue.shift();
+            this.processing.set(item.ayahNum, item);
+            this.sendToBackend(item);
+          }
+        }
+
+        async sendToBackend(item) {
+          const { ayahNum, audioBlob, ayahText } = item;
+
+          try {
+            const fd = new FormData();
+            fd.append('audio', audioBlob, 'audio.webm');
+            fd.append('ayah_text', ayahText);
+            fd.append('ayah_num', ayahNum);
+
+            const res = await fetch('/analyze_ayah', { method: 'POST', body: fd });
+            const data = await res.json();
+
+            if (data.status === 'success') {
+              this.updateUI(data);
+              manager.toast(`✅ Ayah ${ayahNum}: ${data.accuracy}% accuracy`, 'success');
+            } else {
+              manager.toast(`Error: ${data.message}`, 'danger');
+            }
+          } catch (e) {
+            manager.toast('Network error', 'danger');
+          } finally {
+            this.processing.delete(ayahNum);
+            this.updateStats();
+            this.process();
+          }
+        }
+
+        updateUI(data) {
+          // Note the change here to target the new span structure
+          const spanEl = document.getElementById(`ayah-span-${data.ayah_num}`);
+          if (spanEl && data.result) {
+              // Create a temporary div to parse the result HTML
+              const tempDiv = document.createElement('div');
+              tempDiv.innerHTML = data.result;
+
+              // Clear the original span and append new child nodes
+              spanEl.innerHTML = '';
+              while (tempDiv.firstChild) {
+                  spanEl.appendChild(tempDiv.firstChild);
+              }
+
+              // Re-add the ayah number span after the text
+              const numSpan = document.createElement('span');
+              numSpan.className = 'ayah-number';
+              numSpan.innerText = data.ayah_num;
+              spanEl.appendChild(numSpan);
+
+              spanEl.classList.add('completed-ayah');
+
+              document.getElementById('accuracy-value').innerText = data.accuracy;
+              document.getElementById('correct-value').innerText = data.correct_words;
+              document.getElementById('total-value').innerText = data.total_words;
+              document.getElementById('stats-display').style.display = 'block';
+          }
+        }
+
+        updateStats() {
+          document.getElementById('queue-info').innerText = this.queue.length;
+          document.getElementById('processing-info').innerText = this.processing.size;
+        }
+      };
+
+      // ========================================
+      // RECORDING MANAGER
+      // ========================================
+      class Manager {
+        constructor() {
+          this.queue = new AyahQueue();
+          this.surah = {{ surah_data.ayahs | tojson }};
+          this.current = 1;
+          this.reciting = false;
+          this.recorder = null;
+          this.speech = null;
+          this.chunks = [];
+          this.transcript = '';
+          this.stream = null;
+        }
+
+        toast(msg, type = 'info') {
+          const el = document.getElementById('toastAlert');
+          const ele = document.querySelector('.toast-main-text');
+          ele.innerText = msg;
+          el.className = `toast align-items-center text-white border-0 toast-custom bg-${type}`;
+          new bootstrap.Toast(el).show();
+        }
+
+        setActive(num) {
+          // Note the change here to target spans
+          document.querySelectorAll('.ayah-span.active-ayah').forEach(e => e.classList.remove('active-ayah'));
+          const el = document.getElementById(`ayah-span-${num}`);
+          if (el) {
+            el.classList.add('active-ayah');
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' }); // Scroll to the active Ayah
+            this.current = num;
+            document.getElementById('ayah-progress').innerText = `Ayah ${num}`;
+          }
+        }
+
+        initSpeech() {
+          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SR) {
+            this.toast('Speech recognition not supported', 'danger');
+            return null;
+          }
+
+          const r = new SR();
+          r.continuous = true;
+          r.interimResults = true;
+          r.lang = 'ar-SA';
+
+          r.onresult = (e) => {
+            let interim = '';
+            for (let i = e.resultIndex; i < e.results.length; i++) {
+              if (e.results[i].isFinal) {
+                this.transcript += e.results[i][0].transcript + ' ';
+              }
+              interim += e.results[i][0].transcript;
+            }
+          };
+
+          r.onend = () => { if (this.reciting) r.start(); };
+          return r;
+        }
+
+        processAyah() {
+          if (!this.reciting || this.recorder.state !== 'recording') return;
+
+          this.speech.stop();
+          this.recorder.stop();
+
+          this.recorder.onstop = () => {
+            const blob = new Blob(this.chunks, { type: 'audio/webm' });
+            if (blob.size < 500) {
+              this.next();
+              return;
+            }
+
+            const text = this.surah[this.current].text_harkat;
+            this.queue.add(this.current, blob, text);
+            this.queue.updateStats();
+            this.next();
+          };
+        }
+
+        next() {
+          const n = parseInt(this.current) + 1;
+          if (this.surah[n]) {
+            this.current = n;
+            this.startAyah();
+          } else {
+            this.finish(true);
+          }
+        }
+
+        startAyah() {
+          if (!this.reciting) return;
+          this.transcript = '';
+          this.chunks = [];
+          this.setActive(this.current);
+          this.toast(`🎙️ Ayah ${this.current} - Recite now`, 'info');
+          if (this.recorder.state === 'inactive') this.recorder.start();
+          this.speech.start();
+        }
+
+        async start() {
+          try {
+            this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            this.reciting = true;
+            this.recorder = new MediaRecorder(this.stream, { mimeType: 'audio/webm' });
+            this.recorder.ondataavailable = (e) => { if (e.data.size > 0) this.chunks.push(e.data); };
+
+            this.speech = this.initSpeech();
+            if (!this.speech) { this.reciting = false; return; }
+
+            this.speech.onresult = (e) => {
+              let interim = '';
+              for (let i = e.resultIndex; i < e.results.length; i++) {
+                if (e.results[i].isFinal) this.transcript += e.results[i][0].transcript + ' ';
+                interim += e.results[i][0].transcript;
+              }
+
+              const end = this.surah[this.current]?.end_word_simple;
+              const words = (this.transcript + interim).trim().split(/\s+/);
+              const last = words[words.length - 1];
+              if (end && last && last.includes(end)) {
+                this.processAyah();
+              }
+            };
+
+            document.getElementById('start-btn').disabled = true;
+            document.getElementById('finish-btn').disabled = false;
+            document.getElementById('progress-info').style.display = 'block';
+            this.startAyah();
+          } catch (e) {
+            this.toast('🎤 Microphone access denied', 'danger');
+          }
+        }
+
+        finish(done = false) {
+          if (!this.reciting) return;
+          this.reciting = false;
+          if (this.speech) this.speech.stop();
+          if (this.recorder && this.recorder.state === 'recording') this.recorder.stop();
+          if (this.stream) this.stream.getTracks().forEach(t => t.stop());
+
+          document.getElementById('start-btn').disabled = false;
+          document.getElementById('finish-btn').disabled = true;
+          document.getElementById('progress-info').style.display = 'none';
+
+          this.toast(done ? '🎉 Alhamdulillah! Surah completed!' : '⏸️ Session finished', done ? 'success' : 'info');
+        }
+      };
+      const manager = new Manager();
+      document.addEventListener('DOMContentLoaded', () => manager.setActive(1));
+    </script>
+  </body>
+</html>

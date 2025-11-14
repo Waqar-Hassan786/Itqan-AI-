@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Select Surah</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        height: 90vh;
+        gap: 20px;
+        background-color: #f0f0f0;
+      }
+      header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 15px;
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+      }
+      main {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: calc(90vh - 70px);
+        gap: 20px;
+      }
+      select,
+      button {
+        padding: 10px 15px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        outline: none;
+        border-radius: 5px;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+      select {
+        appearance: none; /* Removes default browser styling */
+        -webkit-appearance: none; /* For Webkit browsers */
+        -moz-appearance: none; /* For Firefox */
+        transition: all 1s linear;
+      }
+      select option {
+        background-color: #fff;
+        color: #333;
+        padding: 5px;
+      }
+      select:hover {
+        border: 2px solid #667eea;
+      }
+      select option:checked {
+        background-color: #667eea;
+        color: #fff;
+      }
+      button {
+        background-color: transparent;
+        transition: all 0.5s ease;
+      }
+      button::after {
+        content: "";
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 10px 15px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+        transform: translateY(100%);
+        transition: all 0.5s ease;
+      }
+      button:hover::after {
+        transform: translateY(0%);
+      }
+      button:hover {
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <header><h1>Quran Tajweed App</h1></header>
+    <main>
+      <select name="Surah_index" id="Surah_index">
+        <option value="1">Surah Faitha</option>
+        <option value="2">Surah Kausr</option>
+        <option value="3">Surah Ikhlas</option>
+        <option value="4">Surah Falaq</option>
+        <option value="5">Surah Nasr</option>
+      </select>
+      <button id="submit-button">Start App</button>
+    </main>
+    <script>
+      // use a stable reference to the select element
+      const selectEl = document.getElementById("Surah_index");
+
+      document.getElementById("submit-button").onclick = function () {
+        // guard: ensure element exists and has a value
+        if (selectEl && selectEl.value) {
+          // use a relative path so the browser adds the proper scheme/host
+          window.location.href = `/home/${selectEl.value}`;
+        }
+      };
+      // safe log after element is read
+      if (selectEl) console.log(selectEl.value);
+    </script>
+  </body>
+</html>
