@@ -5,31 +5,27 @@ import requests
 from dotenv import load_dotenv
 from functools import lru_cache
 import logging
-
+import google.generativeai as genai
 load_dotenv()
 
 app = Flask(__name__)
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Configuration
-AZURE_OPENAI_KEY = ""
-AZURE_OPENAI_ENDPOINT = ""
-GPT4_DEPLOYMENT = "gpt4-tajweed"
-
+genai.configure(api_key="")
 # URL for your ONNX Whisper model running on Colab via ngrok
-ONNX_WHISPER_API_URL = ""
+ONNX_WHISPER_API_URL = "your url/transcribe/"
 
-FFMPEG_PATH = r"C:\Users\DELL\Desktop\finnal\ffmpeg.exe"
+FFMPEG_PATH = r"C:\Users\Shahmeer\Desktop\Project\Itqan-AI-\ffmpeg.exe"
 
-if not all([AZURE_OPENAI_KEY, AZURE_OPENAI_ENDPOINT, ONNX_WHISPER_API_URL]):
-    logger.warning("Missing required environment variables!")
+# if not all([AZURE_OPENAI_KEY, AZURE_OPENAI_ENDPOINT, ONNX_WHISPER_API_URL]):
+#     logger.warning("Missing required environment variables!")
 
-client = AzureOpenAI(
-    api_key=AZURE_OPENAI_KEY,
-    azure_endpoint=AZURE_OPENAI_ENDPOINT,
-    api_version="2024-02-15-preview"
-)
+# client = AzureOpenAI(
+#     api_key=AZURE_OPENAI_KEY,
+#     azure_endpoint=AZURE_OPENAI_ENDPOINT,
+#     api_version="2024-02-15-preview"
+# )
 
 # ========================================
 # 🎧 Audio Processing
@@ -86,89 +82,75 @@ def transcribe_via_onnx_api(wav_bytes, max_retries=2):
 # ========================================
 def analyze_tajweed_strict(reference, spoken):
     """
-    STRICT word-by-word Tajweed analysis
-    
-    Rules:
-    - "correct" = Word is pronounced PERFECTLY with all Tajweed rules
-    - "incorrect" = Word has ANY error (wrong letters, wrong diacritics, wrong pronunciation)
-    - "skipped" = Word is COMPLETELY missing from spoken text
-    
-    IMPORTANT: Be VERY STRICT:
-    - If 1 letter is wrong → INCORRECT (RED)
-    - If pronunciation is slightly off → INCORRECT (RED)
-    - If Tajweed rule not followed → INCORRECT (RED)
-    - Only mark CORRECT if ALL is perfect
+    STRICT word-by-word Tajweed analysis using Google Gemini
     """
-    
+
     if not reference or not spoken:
         return [], 0, 0
 
     ref_words = reference.split()
-    
-    # STRICT prompt for OpenAI
-    prompt = f"""You are a VERY STRICT Quran Tajweed examiner. 
 
-YOUR TASK: Compare SPOKEN recitation WORD-BY-WORD against REFERENCE ayah.
+    prompt = f"""
+You are a World-Class Qari and UNCOMPROMISING Tajweed Examiner (Riwayat Hafs 'an Asim).
 
-RULES (BE STRICT):
-1. "correct" = Word pronounced PERFECTLY with all Tajweed rules (makhaarij, ghunna, idghaam, etc)
-2. "incorrect" = Word has ANY pronunciation error (wrong letters, wrong tashkeel, wrong letter sound)
-3. "skipped" = Word is COMPLETELY MISSING from spoken text
+TASK: Perform a forensic, WORD-BY-WORD analysis of the SPOKEN recitation against the REFERENCE ayah.
 
-IMPORTANT STRICTNESS RULES:
-- If speaker says different letter → INCORRECT (RED)
-- If diacritics/vowels wrong → INCORRECT (RED)
-- If letter characteristics wrong (emphatic vs non-emphatic) → INCORRECT (RED)
-- If Tajweed rules violated → INCORRECT (RED)
-- Only mark CORRECT if EXACTLY right pronunciation
+STRICT GUIDELINES:
+1. "correct" = Word is pronounced FLAWLESSLY with exact Makharij, Sifaat, and Tajweed rules (Ghunna, Ikhfa, Qalqalah, Madd).
+2. "incorrect" = ANY deviation, no matter how minor. This includes:
+   - Lahn al-Jali (Major Error): Changing letters, vowels (Harakat), or adding/deleting letters.
+   - Lahn al-Khafi (Hidden Error): Missing Ghunna, incorrect Madd timing, missing Qalqalah, wrong Iqlab/Idgham.
+3. "skipped" = Word is completely absent or unintelligible.
 
-Example:
-- Reference: الرَّحْمَـٰنِ (with specific diacritics)
-- If spoken: الرَحمَان (missing/wrong diacritics) → INCORRECT
-- If spoken: الرَّحْمان (different pronunciation) → INCORRECT
-- If spoken perfectly: الرَّحْمَـٰنِ → CORRECT
+CRITICAL INSTRUCTIONS:
+- If a letter is swapped (e.g., 'Sin' vs 'Sad', 'Ha' vs 'Ha'), mark INCORRECT.
+- If a vowel is short when it should be long (or vice versa), mark INCORRECT.
+- The "reason" field must be specific (e.g., "Wrong Makhraj", "Incorrect Harakat", "Missing Ghunna").
 
-RETURN FORMAT - ONLY valid JSON array (no explanation):
+RETURN ONLY A RAW JSON ARRAY (No markdown, no explanation):
 [
-  {{"word": "الحمد", "status": "correct"}},
-  {{"word": "لله", "status": "incorrect", "reason": "wrong letter pronunciation"}},
-  {{"word": "الرحمن", "status": "incorrect", "reason": "Raá not properly pronounced"}},
-  {{"word": "الرحيم", "status": "skipped"}}
+  {{"word": "TERM_FROM_REFERENCE", "status": "correct"}},
+  {{"word": "TERM_FROM_REFERENCE", "status": "incorrect", "reason": "Specific error explanation"}},
+  {{"word": "TERM_FROM_REFERENCE", "status": "skipped"}}
 ]
 
-Reference Ayah (with diacritics): {reference}
+Reference Ayah: {reference}
 Spoken Text: {spoken}
-
-RETURN ONLY THE JSON ARRAY - NO EXPLANATIONS"""
+"""
 
     try:
-        response = client.chat.completions.create(
-            model=GPT4_DEPLOYMENT,
-            messages=[{"role": "user", "content": prompt}],
-            temperature=0,
-            max_tokens=2000
+        model = genai.GenerativeModel("models/gemini-2.0-flash")
+
+        response = model.generate_content(
+            prompt,
+            generation_config=genai.types.GenerationConfig(
+                temperature=0,
+                max_output_tokens=2000
+            )
         )
-        text = response.choices[0].message.content.strip()
-        
+
+        text = response.text.strip()
+
+
+
         json_start = text.find('[')
         json_end = text.rfind(']') + 1
-        
+
         if json_start >= 0 and json_end > json_start:
             json_str = text[json_start:json_end]
             analysis = json.loads(json_str)
-            
-            # Count correct words
+
             correct_count = sum(1 for item in analysis if item.get("status") == "correct")
             total_count = len(ref_words)
-            
-            logger.info(f"✅ Strict Analysis: {correct_count}/{total_count} correct")
-            logger.info(f"Analysis details: {json.dumps(analysis, ensure_ascii=False)}")
-            
+
+            logging.info(f"Strict Analysis: {correct_count}/{total_count}")
+            logging.info(json.dumps(analysis, ensure_ascii=False))
+
             return analysis, correct_count, total_count
-            
+
     except Exception as e:
-        logger.error(f"GPT-4 error: {str(e)}")
-    
+        logging.error(f"Gemini Error: {str(e)}")
+
     return [], 0, 0
 
 # ========================================
@@ -252,18 +234,8 @@ def load_surah_data():
 # 🌐 Routes
 # ========================================
 
-
-@app.route('/')
-def index():
-    try:
-        return render_template('first.html')
-    except Exception as e:
-        logger.error(f"Error: {str(e)}")
-        return f"Error: {str(e)}", 500
-    
-
-@app.route('/home/<surahIndex>')
-def home(surahIndex):
+@app.route('/<surahIndex>')
+def index(surahIndex):
     try:
         surah_data = load_surah_data()
         if not surah_data or "1" not in surah_data:
@@ -271,9 +243,17 @@ def home(surahIndex):
         return render_template('index.html', surah_data=surah_data[surahIndex])
     except Exception as e:
         logger.error(f"Error: {str(e)}")
+        print(f"Error: {str(e)}")
+        return f"Error: {str(e)}", 500
+
+@app.route('/about')
+def about():
+    try:
+        return render_template('about.html')
+    except Exception as e:
+        logger.error(f"Error: {str(e)}")
         return f"Error: {str(e)}", 500
     
-
         
 @app.route('/analyze_ayah', methods=['POST'])
 def analyze_ayah():

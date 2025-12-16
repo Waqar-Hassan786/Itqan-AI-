@@ -12,6 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap"
       rel="stylesheet"
     />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
     <style>
       * {
@@ -20,7 +21,7 @@
         box-sizing: border-box;
       }
       body {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: #ffff;
         font-family: "Amiri Quran", serif;
         direction: rtl;
         min-height: 100vh;
@@ -28,7 +29,7 @@
 
       .container-main {
         max-width: 75vw;
-        margin-top: 20px;
+        padding-top: 20px;
         min-height: 60vh;
       }
 
@@ -44,8 +45,7 @@
       }
 
       .surah-title {
-        font-size: 5vh;
-        color: #2c3e50;
+        /* font-size: 5vh; */
         text-align: center;
         margin-bottom: 20px;
         font-weight: bold;
@@ -55,7 +55,7 @@
         font-size: 28px;
         line-height: 2.8;
         padding: 30px;
-        background: #f8f9fa;
+        /* background: #f8f9fa; */
         border: 2px solid #e0e0e0;
         border-radius: 12px;
         text-align: justify;
@@ -67,7 +67,7 @@
       }
 
       #ayah-text-body {
-        font-size: 5vh;
+        font-size: 2.5rem;
         line-height: 2.8;
         transition: all 0.7s ease;
         text-align: justify;
@@ -78,44 +78,40 @@
         width: auto;
         max-height: 70vh;
         padding: 5px 8px;
-        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
         text-wrap: wrap;
       }
 
+      .ayah-span.passive-ayah{
+        color: rgba(255, 255, 255, 0.563);
+      }
+
       .ayah-span.active-ayah {
-        background-color: #e3f2fd;
+        background-color: #076327;
+        color: white;
       }
 
       .ayah-span.completed-ayah {
-        background-color: #e8f5e9;
+        color: white;
       }
 
       .ayah-number {
         display: inline-block;
-        background: #667eea;
         color: white;
         border-radius: 50%;
-        width: 4.6vh;
-        height: 4.6vh;
         text-align: center;
         font-weight: bold;
-        font-size: 2.7vh;
-        margin: 0 5px; /* Spacing for the number */
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
         overflow: hidden;
-        padding-bottom: 6px;
+        font-size: 1.5rem;
+        padding-top: 2px;
       }
 
       .controls {
-        display: flex;
-        justify-content: center;
-        gap: 1rem;
         margin-top: 2rem;
         flex-wrap: wrap;
         border: 1px solid grey;
-        padding: 20px 0px;
+        padding: 5px 0px;
         border-radius: 20px;
       }
 
@@ -134,62 +130,6 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: all 0.5s ease;
-      }
-      .btn-custom p {
-        margin: 0;
-        position: relative;
-        z-index: 10;
-        text-align: center;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding-bottom: 5px;
-      }
-      .btn-custom::after {
-        content: "";
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        top: 0;
-        left: 0;
-        z-index: 1;
-        transform: translateY(101%);
-        transition: all 0.5s ease;
-      }
-      .btn-success-custom:hover::after {
-        transform: translateY(0%);
-      }
-      .btn-danger-custom:hover::after {
-        transform: translateY(0%);
-      }
-      .btn-reset-custom:hover::after {
-        transform: translateY(0%);
-      }
-      .btn-custom:hover {
-        color: white;
-      }
-      .btn-success-custom::after {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-      }
-
-      .btn-danger-custom::after {
-        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-        color: white;
-      }
-      .btn-reset-custom::after {
-        background-color: #2c3e50;
-        color: white;
-      }
-
-      .stats-box {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        padding: 20px;
-        border-radius: 8px;
-        margin-top: 15px;
-        text-align: center;
       }
 
       .stats-item {
@@ -238,7 +178,7 @@
         padding: 10px;
         font-weight: 500;
       }
-      .toast-main-text{
+      .toast-main-text {
         border-radius: 8px;
         font-weight: 500;
         font-size: 2.4vh;
@@ -246,114 +186,234 @@
         padding-top: 10px;
         margin-left: 15px;
       }
+      #about {
+        text-decoration: none;
+        color: white;
+      }
     </style>
   </head>
 
-  <body>
-    <div class="container container-main">
-      <div class="card card-custom">
-        <div class="card-body">
-          <h2 class="surah-title">📖 Tajweed Analyzer</h2>
-
-          <div id="surah-container" class="surah-container">
-            <h3 style="text-align: center; color: #667eea; margin-bottom: 20px">
-              {{ surah_data.name }}
-            </h3>
-
-            <div id="ayah-text-body">
-              {% for ayah_num, ayah_data in surah_data.ayahs.items() %}
-              <span
-                class="ayah-span"
-                id="ayah-span-{{ ayah_num }}"
-                data-ayah-num="{{ ayah_num }}"
-              >
-                {{ ayah_data.text_harkat }}
-                <span class="ayah-number">{{ ayah_num }}</span>
-              </span>
-              {% endfor %}
-            </div>
-          </div>
-
-          <div class="progress-info" id="progress-info" style="display: none">
-            <strong>Now Reciting:</strong>
-            <span id="ayah-progress">Ayah 1</span> | <strong>Queue:</strong>
-            <span id="queue-info">0</span> | <strong>Processing:</strong>
-            <span id="processing-info">0</span>
-          </div>
-
-          <div id="stats-display" class="stats-box" style="display: none">
-            <div class="stats-item">
-              <span class="stats-label">📊 Accuracy</span>
-              <span class="stats-value" id="accuracy-value">0</span
-              ><span style="font-size: 20px">%</span>
-            </div>
-            <div class="stats-item">
-              <span class="stats-label">✅ Correct</span>
-              <span class="stats-value" id="correct-value">0</span>
-            </div>
-            <div class="stats-item">
-              <span class="stats-label">📝 Total</span>
-              <span class="stats-value" id="total-value">0</span>
-            </div>
-          </div>
-
-          <div class="controls">
-            <button
-              id="start-btn"
-              onclick="manager.start()"
-              class="btn btn-custom btn-success-custom"
-            >
-              <p>🎙️ Start Reciting</p>
-            </button>
-            <button
-              id="finish-btn"
-              onclick="manager.finish()"
-              class="btn btn-custom btn-danger-custom"
-              disabled
-            >
-              <p>⏹️ Finish</p>
-            </button>
-            <button
-              onclick="location.reload()"
-              class="btn btn-custom btn-reset-custom"
-            >
-              <p>♻️ Reset</p>
-            </button>
-          </div>
-
-          <div id="status-area" class="text-center my-4" style="display: none">
-            <div class="spinner-border" style="color: #667eea"></div>
-            <div
-              id="status-message"
-              class="mt-3"
-              style="color: #2c3e50; font-size: 16px"
-            >
-              Processing...
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="position-fixed top-0 end-0 p-3" style="z-index: 1050">
-      <div
-        id="toastAlert"
-        class="toast align-items-center text-white border-0 toast-custom"
-        role="alert"
+  <body class="w-full">
+    <header
+      class="flex w-full h-18 items-center justify-between border-b-1 flex-row-reverse p-4 bg-gray-900 text-white"
+    >
+      <h2>Itqan AI</h2>
+      <a
+        class="text-md font-semibold hover:scale-[1.1] transition duration-300 ease-in-out"
+        href="/about"
+        id="about"
       >
-        <div class="d-flex">
-          <div class="toast-body" id="toastMessage"></div>
-          <button
-            type="button"
-            class="btn-close btn-close-white me-2 m-auto"
-            data-bs-dismiss="toast"
-          ></button>
-          <p class="toast-main-text"></p>
+        About Us
+      </a>
+    </header>
+    <main
+      class="bg-gray-900 min-h-[100vh] flex items-center justify-center pb-4 flex-row-reverse p-2"
+    >
+      <div class="container container-main bg-gray-900 min-h-[90vh]">
+        <div class="card card-custom min-h-[70vh]">
+          <div class="card-body bg-gray-800 rounded-lg">
+            <h2 class="surah-title text-white pb-2 text-8xl text-bold">
+              {{ surah_data.name }}
+            </h2>
+
+            <div id="surah-container" class="surah-container bg-gray-700">
+              <div
+                id="ayah-text-body"
+                class="min-h-[50vh] flex items-center justify-center flex-wrap"
+              >
+                {% for ayah_num, ayah_data in surah_data.ayahs.items() %}
+                <span
+                  class="ayah-span rounded-md py-4 text-4xl flex items-center justify-center inline-block"
+                  id="ayah-span-{{ ayah_num }}"
+                  data-ayah-num="{{ ayah_num }}"
+                >
+                  {{ ayah_data.text_harkat }}
+                  <span
+                    class="ayah-number bg-gray-900 text-center w-10 h-10 text-md"
+                    >{{ ayah_num }}</span
+                  >
+                </span>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="progress-info" id="progress-info" style="display: none">
+              <strong>Now Reciting:</strong>
+              <span id="ayah-progress">Ayah 1</span> | <strong>Queue:</strong>
+              <span id="queue-info">0</span> | <strong>Processing:</strong>
+              <span id="processing-info">0</span>
+            </div>
+
+            <div
+              class="controls flex justify-between items-center px-4 flex-row-reverse sticky bottom-[1%] left-[50%] backdrop-blur-md py-2"
+            >
+              <button
+                id="previous"
+                class="hover:scale-[1.2] transition all duration-300 ease-in-out"
+              >
+                <img
+                  src="{{ url_for('static', filename='prev_next.png') }}"
+                  alt="Previous"
+                  width="40px"
+                  class="invert bg-transparent"
+                />
+              </button>
+              <div class="flex items-center">
+                <button
+                  id="finish-btn"
+                  onclick="manager.finish()"
+                  class="btn btn-custom btn-danger-custom mt-2 hover:scale-[1.2]"
+                  disabled
+                  title="Finish"
+                >
+                  <img
+                    src="{{ url_for('static', filename='finish.png') }}"
+                    alt="Finish"
+                    width="40px"
+                    class="invert"
+                  />
+                </button>
+                <button
+                  id="start-btn"
+                  onclick="manager.start()"
+                  class="btn btn-custom btn-success-custom hover:scale-[1.2]"
+                  title="Start"
+                >
+                  <img
+                    src="{{ url_for('static', filename='start.png') }}"
+                    alt="Start"
+                    width="50px"
+                  />
+                </button>
+                <button
+                  onclick="location.reload()"
+                  class="btn btn-custom btn-reset-custom mt-2 hover:scale-[1.2]"
+                  title="Reload"
+                >
+                  <img
+                    src="{{ url_for('static', filename='reset.png') }}"
+                    alt="Reset"
+                    width="40px"
+                  />
+                </button>
+              </div>
+              <button
+                id="next"
+                class="hover:scale-[1.2] transition all duration-300 ease-in-out"
+              >
+                <img
+                  src="{{ url_for('static', filename='prev_next.png') }}"
+                  alt="Next"
+                  width="40px"
+                  class="invert rotate-180"
+                />
+              </button>
+            </div>
+
+            <div
+              id="status-area"
+              class="text-center my-4"
+              style="display: none"
+            >
+              <div class="spinner-border" style="color: #667eea"></div>
+              <div
+                id="status-message"
+                class="mt-3"
+                style="color: #2c3e50; font-size: 16px"
+              >
+                Processing...
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+
+      <div class="position-fixed top-0 end-0 p-3" style="z-index: 1050">
+        <div
+          id="toastAlert"
+          class="toast align-items-center text-white border-0 toast-custom"
+          role="alert"
+        >
+          <div class="d-flex">
+            <div class="toast-body" id="toastMessage"></div>
+            <button
+              type="button"
+              class="btn-close btn-close-white me-2 m-auto"
+              data-bs-dismiss="toast"
+            ></button>
+            <p class="toast-main-text"></p>
+          </div>
+        </div>
+      </div>
+      <div
+        class="w-[50vw] min-h-[90vh] bg-gray-700 rounded-lg z-2000 p-4 flex flex-col items-center justify-around hidden"
+        id="chart"
+        dir="ltr"
+      >
+        <h2 class="text-white">Analyzation</h2>
+        <canvas id="myChart" class="w-[70%] h-[70%]"></canvas>
+      </div>
+    </main>
+    <footer
+      class="w-full border-t-1 flex items-center justify-center bg-gray-900 p-4 text-white text-xl"
+    >
+      &copy; All Rights Reserved
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script>
+      let correctWords = 0;
+      let totalWords = 0;
+      const next = document.getElementById("next");
+      const previous = document.getElementById("previous");
+
+      const currentSurah =
+        JSON.parse(localStorage.getItem("currentSurah")) || 0;
+      next.setAttribute("data-surah", `${currentSurah}`);
+      previous.setAttribute("data-surah", `${currentSurah}`);
+
+      next.addEventListener("click", () => {
+        console.log(parseInt(next.getAttribute("data-surah")));
+        const surahNum = parseInt(next.getAttribute("data-surah")) + 1;
+        next.setAttribute("data-surah", surahNum);
+        previous.setAttribute("data-surah", surahNum);
+        localStorage.setItem("currentSurah", JSON.stringify(surahNum));
+        location.href = `/${surahNum}`;
+      });
+
+      previous.addEventListener("click", () => {
+        console.log(parseInt(previous.getAttribute("data-surah")));
+        const surahNum = parseInt(previous.getAttribute("data-surah")) - 1;
+        if (surahNum > 0) {
+          previous.setAttribute("data-surah", surahNum);
+          next.setAttribute("data-surah", surahNum);
+          localStorage.setItem("currentSurah", JSON.stringify(surahNum));
+          location.href = `/${surahNum}`;
+        }
+      });
+
+      function dataPlotter(correct, mistakes) {
+        const ctx = document.getElementById("myChart");
+        const data = {
+          labels: ["Correct", "Mistakes"],
+          datasets: [
+            {
+              label: "Words",
+              data: [correct, mistakes],
+              backgroundColor: ["rgb(75, 192, 192)", "rgb(255, 99, 132)"],
+              hoverOffset: 4,
+            },
+          ],
+        };
+        const config = {
+          type: "doughnut",
+          data: data,
+        };
+
+        new Chart(ctx, config);
+      }
+
       // ========================================
       // QUEUE SYSTEM
       // ========================================
@@ -425,11 +485,9 @@
               spanEl.appendChild(numSpan);
 
               spanEl.classList.add('completed-ayah');
-
-              document.getElementById('accuracy-value').innerText = data.accuracy;
-              document.getElementById('correct-value').innerText = data.correct_words;
-              document.getElementById('total-value').innerText = data.total_words;
-              document.getElementById('stats-display').style.display = 'block';
+      correctWords += data.correct_words;
+      totalWords += data.total_words;
+      document.querySelector("#chart").classList.remove("hidden");
           }
         }
 
@@ -466,6 +524,7 @@
         setActive(num) {
           // Note the change here to target spans
           document.querySelectorAll('.ayah-span.active-ayah').forEach(e => e.classList.remove('active-ayah'));
+          document.querySelectorAll('.ayah-span').forEach(e => e.classList.add('passive-ayah'));
           const el = document.getElementById(`ayah-span-${num}`);
           if (el) {
             el.classList.add('active-ayah');
@@ -587,6 +646,10 @@
           document.getElementById('progress-info').style.display = 'none';
 
           this.toast(done ? '🎉 Alhamdulillah! Surah completed!' : '⏸️ Session finished', done ? 'success' : 'info');
+      setTimeout(() => {
+            dataPlotter(correctWords, totalWords - correctWords);
+            document.querySelector("#chart").classList.remove("hidden");
+          }, 4500);
         }
       };
       const manager = new Manager();
