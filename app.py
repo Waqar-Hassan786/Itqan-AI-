@@ -14,9 +14,9 @@ logger = logging.getLogger(__name__)
 
 genai.configure(api_key="")
 # URL for your ONNX Whisper model running on Colab via ngrok
-ONNX_WHISPER_API_URL = "your url/transcribe/"
+ONNX_WHISPER_API_URL = "url/transcribe/"    
 
-FFMPEG_PATH = r"C:\Users\Shahmeer\Desktop\Project\Itqan-AI-\ffmpeg.exe"
+FFMPEG_PATH = r".\ffmpeg.exe"
 
 # if not all([AZURE_OPENAI_KEY, AZURE_OPENAI_ENDPOINT, ONNX_WHISPER_API_URL]):
 #     logger.warning("Missing required environment variables!")
@@ -199,21 +199,21 @@ def highlight_words_strict(reference, analysis):
         if status == "correct":
             # ✅ GREEN - Correct pronunciation
             html_parts.append(
-                f'<span style="background-color: #90EE90; color: #1e5631; padding: 6px 8px; border-radius: 4px; margin: 2px; display: inline-block; font-weight: bold; border: 2px solid #27ae60;">{clean_word}</span>'
+                f'<span style="color: #14e014; display: inline-block; padding:0 2px;  font-weight: bold;">{clean_word}</span>'
             )
         elif status == "incorrect":
             # ❌ RED - Wrong pronunciation (ANY error)
             html_parts.append(
-                f'<span style="background-color: #FFB6B6; color: #8B0000; padding: 6px 8px; border-radius: 4px; margin: 2px; display: inline-block; font-weight: bold; border: 2px solid #e74c3c; text-decoration: underline red 2px;" title="{reason}">{clean_word}</span>'
+                f'<span style="color: #dc0f0f; display: inline-block; padding:0 2px; font-weight: bold; text-decoration: underline red 2px;" title="{reason}">{clean_word}</span>'
             )
         elif status == "skipped":
             # ⚠️ YELLOW - Missing word
             html_parts.append(
-                f'<span style="background-color: #FFD700; color: #b8860b; padding: 6px 8px; border-radius: 4px; margin: 2px; display: inline-block; font-weight: bold; border: 2px solid #f39c12; text-decoration: underline wavy 2px;">{clean_word}</span>'
+                f'<span style="color: #b8860b; display: inline-block; padding:0 2px; font-weight: bold; text-decoration: underline wavy 2px;">{clean_word}</span>'
             )
         else:
             html_parts.append(
-                f'<span style="padding: 4px 6px; margin: 2px;">{clean_word}</span>'
+                f'<span style="padding: 4px 6px;">{clean_word}</span>'
             )
 
     return " ".join(html_parts)
@@ -250,6 +250,14 @@ def index(surahIndex):
 def about():
     try:
         return render_template('about.html')
+    except Exception as e:
+        logger.error(f"Error: {str(e)}")
+        return f"Error: {str(e)}", 500
+
+@app.route('/tajweedRules')
+def tajweedRules():
+    try:
+        return render_template('tajweedRules.html')
     except Exception as e:
         logger.error(f"Error: {str(e)}")
         return f"Error: {str(e)}", 500

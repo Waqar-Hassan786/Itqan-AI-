@@ -81,15 +81,17 @@
         display: inline-flex;
         align-items: center;
         text-wrap: wrap;
+        flex-wrap: wrap;
       }
 
-      .ayah-span.passive-ayah{
+      .ayah-span.passive-ayah {
         color: rgba(255, 255, 255, 0.563);
       }
 
       .ayah-span.active-ayah {
         background-color: #076327;
         color: white;
+        font-size: 2.35rem;
       }
 
       .ayah-span.completed-ayah {
@@ -212,7 +214,7 @@
       <div class="container container-main bg-gray-900 min-h-[90vh]">
         <div class="card card-custom min-h-[70vh]">
           <div class="card-body bg-gray-800 rounded-lg">
-            <h2 class="surah-title text-white pb-2 text-8xl text-bold">
+            <h2 class="surah-title text-white pb-2 text-8xl font-bold">
               {{ surah_data.name }}
             </h2>
 
@@ -223,13 +225,13 @@
               >
                 {% for ayah_num, ayah_data in surah_data.ayahs.items() %}
                 <span
-                  class="ayah-span rounded-md py-4 text-4xl flex items-center justify-center inline-block"
+                  class="ayah-span rounded-md py-4 text-4xl inline-flex items-center justify-center inline-block transition all duration-300 linear"
                   id="ayah-span-{{ ayah_num }}"
                   data-ayah-num="{{ ayah_num }}"
                 >
                   {{ ayah_data.text_harkat }}
                   <span
-                    class="ayah-number bg-gray-900 text-center w-10 h-10 text-md"
+                    class="ayah-number bg-gray-900 text-center min-w-10 min-h-10 text-md border"
                     >{{ ayah_num }}</span
                   >
                 </span>
@@ -363,297 +365,306 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script>
-      let correctWords = 0;
-      let totalWords = 0;
-      const next = document.getElementById("next");
-      const previous = document.getElementById("previous");
+            let correctWords = 0;
+            let totalWords = 0;
+            const next = document.getElementById("next");
+            const previous = document.getElementById("previous");
 
-      const currentSurah =
-        JSON.parse(localStorage.getItem("currentSurah")) || 0;
-      next.setAttribute("data-surah", `${currentSurah}`);
-      previous.setAttribute("data-surah", `${currentSurah}`);
+            const currentSurah =
+              JSON.parse(localStorage.getItem("currentSurah")) || 0;
+            next.setAttribute("data-surah", `${currentSurah}`);
+            previous.setAttribute("data-surah", `${currentSurah}`);
 
-      next.addEventListener("click", () => {
-        console.log(parseInt(next.getAttribute("data-surah")));
-        const surahNum = parseInt(next.getAttribute("data-surah")) + 1;
-        next.setAttribute("data-surah", surahNum);
-        previous.setAttribute("data-surah", surahNum);
-        localStorage.setItem("currentSurah", JSON.stringify(surahNum));
-        location.href = `/${surahNum}`;
-      });
+            next.addEventListener("click", () => {
+              console.log(parseInt(next.getAttribute("data-surah")));
+              const surahNum = parseInt(next.getAttribute("data-surah")) + 1;
+              next.setAttribute("data-surah", surahNum);
+              previous.setAttribute("data-surah", surahNum);
+              localStorage.setItem("currentSurah", JSON.stringify(surahNum));
+              location.href = `/${surahNum}`;
+            });
 
-      previous.addEventListener("click", () => {
-        console.log(parseInt(previous.getAttribute("data-surah")));
-        const surahNum = parseInt(previous.getAttribute("data-surah")) - 1;
-        if (surahNum > 0) {
-          previous.setAttribute("data-surah", surahNum);
-          next.setAttribute("data-surah", surahNum);
-          localStorage.setItem("currentSurah", JSON.stringify(surahNum));
-          location.href = `/${surahNum}`;
-        }
-      });
-
-      function dataPlotter(correct, mistakes) {
-        const ctx = document.getElementById("myChart");
-        const data = {
-          labels: ["Correct", "Mistakes"],
-          datasets: [
-            {
-              label: "Words",
-              data: [correct, mistakes],
-              backgroundColor: ["rgb(75, 192, 192)", "rgb(255, 99, 132)"],
-              hoverOffset: 4,
-            },
-          ],
-        };
-        const config = {
-          type: "doughnut",
-          data: data,
-        };
-
-        new Chart(ctx, config);
-      }
-
-      // ========================================
-      // QUEUE SYSTEM
-      // ========================================
-      class AyahQueue {
-        constructor() {
-          this.queue = [];
-          this.processing = new Map();
-          this.maxConcurrent = 3;
-        }
-
-        add(ayahNum, audioBlob, ayahText) {
-          this.queue.push({ ayahNum, audioBlob, ayahText });
-          this.process();
-        }
-
-        process() {
-          while (this.queue.length > 0 && this.processing.size < this.maxConcurrent) {
-            const item = this.queue.shift();
-            this.processing.set(item.ayahNum, item);
-            this.sendToBackend(item);
-          }
-        }
-
-        async sendToBackend(item) {
-          const { ayahNum, audioBlob, ayahText } = item;
-
-          try {
-            const fd = new FormData();
-            fd.append('audio', audioBlob, 'audio.webm');
-            fd.append('ayah_text', ayahText);
-            fd.append('ayah_num', ayahNum);
-
-            const res = await fetch('/analyze_ayah', { method: 'POST', body: fd });
-            const data = await res.json();
-
-            if (data.status === 'success') {
-              this.updateUI(data);
-              manager.toast(`✅ Ayah ${ayahNum}: ${data.accuracy}% accuracy`, 'success');
-            } else {
-              manager.toast(`Error: ${data.message}`, 'danger');
-            }
-          } catch (e) {
-            manager.toast('Network error', 'danger');
-          } finally {
-            this.processing.delete(ayahNum);
-            this.updateStats();
-            this.process();
-          }
-        }
-
-        updateUI(data) {
-          // Note the change here to target the new span structure
-          const spanEl = document.getElementById(`ayah-span-${data.ayah_num}`);
-          if (spanEl && data.result) {
-              // Create a temporary div to parse the result HTML
-              const tempDiv = document.createElement('div');
-              tempDiv.innerHTML = data.result;
-
-              // Clear the original span and append new child nodes
-              spanEl.innerHTML = '';
-              while (tempDiv.firstChild) {
-                  spanEl.appendChild(tempDiv.firstChild);
+            previous.addEventListener("click", () => {
+              console.log(parseInt(previous.getAttribute("data-surah")));
+              const surahNum = parseInt(previous.getAttribute("data-surah")) - 1;
+              if (surahNum > 0) {
+                previous.setAttribute("data-surah", surahNum);
+                next.setAttribute("data-surah", surahNum);
+                localStorage.setItem("currentSurah", JSON.stringify(surahNum));
+                location.href = `/${surahNum}`;
               }
+            });
 
-              // Re-add the ayah number span after the text
-              const numSpan = document.createElement('span');
-              numSpan.className = 'ayah-number';
-              numSpan.innerText = data.ayah_num;
-              spanEl.appendChild(numSpan);
+            function dataPlotter(correct, mistakes) {
+              const ctx = document.getElementById("myChart");
+              const data = {
+                labels: ["Correct", "Mistakes"],
+                datasets: [
+                  {
+                    label: "Words",
+                    data: [correct, mistakes],
+                    backgroundColor: ["rgb(75, 192, 192)", "rgb(255, 99, 132)"],
+                    hoverOffset: 4,
+                  },
+                ],
+              };
+              const config = {
+                type: "doughnut",
+                data: data,
+              };
 
-              spanEl.classList.add('completed-ayah');
-      correctWords += data.correct_words;
-      totalWords += data.total_words;
-      document.querySelector("#chart").classList.remove("hidden");
-          }
-        }
-
-        updateStats() {
-          document.getElementById('queue-info').innerText = this.queue.length;
-          document.getElementById('processing-info').innerText = this.processing.size;
-        }
-      };
-
-      // ========================================
-      // RECORDING MANAGER
-      // ========================================
-      class Manager {
-        constructor() {
-          this.queue = new AyahQueue();
-          this.surah = {{ surah_data.ayahs | tojson }};
-          this.current = 1;
-          this.reciting = false;
-          this.recorder = null;
-          this.speech = null;
-          this.chunks = [];
-          this.transcript = '';
-          this.stream = null;
-        }
-
-        toast(msg, type = 'info') {
-          const el = document.getElementById('toastAlert');
-          const ele = document.querySelector('.toast-main-text');
-          ele.innerText = msg;
-          el.className = `toast align-items-center text-white border-0 toast-custom bg-${type}`;
-          new bootstrap.Toast(el).show();
-        }
-
-        setActive(num) {
-          // Note the change here to target spans
-          document.querySelectorAll('.ayah-span.active-ayah').forEach(e => e.classList.remove('active-ayah'));
-          document.querySelectorAll('.ayah-span').forEach(e => e.classList.add('passive-ayah'));
-          const el = document.getElementById(`ayah-span-${num}`);
-          if (el) {
-            el.classList.add('active-ayah');
-            el.scrollIntoView({ behavior: 'smooth', block: 'center' }); // Scroll to the active Ayah
-            this.current = num;
-            document.getElementById('ayah-progress').innerText = `Ayah ${num}`;
-          }
-        }
-
-        initSpeech() {
-          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-          if (!SR) {
-            this.toast('Speech recognition not supported', 'danger');
-            return null;
-          }
-
-          const r = new SR();
-          r.continuous = true;
-          r.interimResults = true;
-          r.lang = 'ar-SA';
-
-          r.onresult = (e) => {
-            let interim = '';
-            for (let i = e.resultIndex; i < e.results.length; i++) {
-              if (e.results[i].isFinal) {
-                this.transcript += e.results[i][0].transcript + ' ';
-              }
-              interim += e.results[i][0].transcript;
-            }
-          };
-
-          r.onend = () => { if (this.reciting) r.start(); };
-          return r;
-        }
-
-        processAyah() {
-          if (!this.reciting || this.recorder.state !== 'recording') return;
-
-          this.speech.stop();
-          this.recorder.stop();
-
-          this.recorder.onstop = () => {
-            const blob = new Blob(this.chunks, { type: 'audio/webm' });
-            if (blob.size < 500) {
-              this.next();
-              return;
+              new Chart(ctx, config);
             }
 
-            const text = this.surah[this.current].text_harkat;
-            this.queue.add(this.current, blob, text);
-            this.queue.updateStats();
-            this.next();
-          };
-        }
-
-        next() {
-          const n = parseInt(this.current) + 1;
-          if (this.surah[n]) {
-            this.current = n;
-            this.startAyah();
-          } else {
-            this.finish(true);
-          }
-        }
-
-        startAyah() {
-          if (!this.reciting) return;
-          this.transcript = '';
-          this.chunks = [];
-          this.setActive(this.current);
-          this.toast(`🎙️ Ayah ${this.current} - Recite now`, 'info');
-          if (this.recorder.state === 'inactive') this.recorder.start();
-          this.speech.start();
-        }
-
-        async start() {
-          try {
-            this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            this.reciting = true;
-            this.recorder = new MediaRecorder(this.stream, { mimeType: 'audio/webm' });
-            this.recorder.ondataavailable = (e) => { if (e.data.size > 0) this.chunks.push(e.data); };
-
-            this.speech = this.initSpeech();
-            if (!this.speech) { this.reciting = false; return; }
-
-            this.speech.onresult = (e) => {
-              let interim = '';
-              for (let i = e.resultIndex; i < e.results.length; i++) {
-                if (e.results[i].isFinal) this.transcript += e.results[i][0].transcript + ' ';
-                interim += e.results[i][0].transcript;
+            // ========================================
+            // QUEUE SYSTEM
+            // ========================================
+            class AyahQueue {
+              constructor() {
+                this.queue = [];
+                this.processing = new Map();
+                this.maxConcurrent = 3;
               }
 
-              const end = this.surah[this.current]?.end_word_simple;
-              const words = (this.transcript + interim).trim().split(/\s+/);
-              const last = words[words.length - 1];
-              if (end && last && last.includes(end)) {
-                this.processAyah();
+              add(ayahNum, audioBlob, ayahText) {
+                this.queue.push({ ayahNum, audioBlob, ayahText });
+                this.process();
+              }
+
+              process() {
+                while (this.queue.length > 0 && this.processing.size < this.maxConcurrent) {
+                  const item = this.queue.shift();
+                  this.processing.set(item.ayahNum, item);
+                  this.sendToBackend(item);
+                }
+              }
+
+              async sendToBackend(item) {
+                const { ayahNum, audioBlob, ayahText } = item;
+
+                try {
+                  const fd = new FormData();
+                  fd.append('audio', audioBlob, 'audio.webm');
+                  fd.append('ayah_text', ayahText);
+                  fd.append('ayah_num', ayahNum);
+
+                  const res = await fetch('/analyze_ayah', { method: 'POST', body: fd });
+                  const data = await res.json();
+
+                  if (data.status === 'success') {
+                    this.updateUI(data);
+                    manager.toast(`✅ Ayah ${ayahNum}: ${data.accuracy}% accuracy`, 'success');
+                  } else {
+                    manager.toast(`Error: ${data.message}`, 'danger');
+                  }
+                } catch (e) {
+                  manager.toast('Network error', 'danger');
+                } finally {
+                  this.processing.delete(ayahNum);
+                  this.updateStats();
+                  this.process();
+                }
+              }
+
+              updateUI(data) {
+                // Note the change here to target the new span structure
+                const spanEl = document.getElementById(`ayah-span-${data.ayah_num}`);
+                if (spanEl && data.result) {
+                    // Create a temporary div to parse the result HTML
+                    const tempDiv = document.createElement('div');
+                    tempDiv.innerHTML = data.result;
+
+                    // Clear the original span and append new child nodes
+                    spanEl.innerHTML = '';
+                    while (tempDiv.firstChild) {
+                        spanEl.appendChild(tempDiv.firstChild);
+                    }
+
+                    // Re-add the ayah number span after the text
+                    const numSpan = document.createElement('span');
+                    numSpan.className = 'ayah-number';
+                    numSpan.classList.add(
+        "bg-gray-900",
+        "text-center",
+        "min-w-10",
+        "min-h-10",
+        "text-md",
+        "border"
+      );
+                    numSpan.innerText = data.ayah_num;
+                    spanEl.appendChild(numSpan);
+
+                    spanEl.classList.add('completed-ayah');
+            correctWords += data.correct_words;
+            totalWords += data.total_words;
+            document.querySelector("#chart").classList.remove("hidden");
+                }
+              }
+
+              updateStats() {
+                document.getElementById('queue-info').innerText = this.queue.length;
+                document.getElementById('processing-info').innerText = this.processing.size;
               }
             };
 
-            document.getElementById('start-btn').disabled = true;
-            document.getElementById('finish-btn').disabled = false;
-            document.getElementById('progress-info').style.display = 'block';
-            this.startAyah();
-          } catch (e) {
-            this.toast('🎤 Microphone access denied', 'danger');
-          }
-        }
+            // ========================================
+            // RECORDING MANAGER
+            // ========================================
+            class Manager {
+              constructor() {
+                this.queue = new AyahQueue();
+                this.surah = {{ surah_data.ayahs | tojson }};
+                this.current = 1;
+                this.reciting = false;
+                this.recorder = null;
+                this.speech = null;
+                this.chunks = [];
+                this.transcript = '';
+                this.stream = null;
+              }
 
-        finish(done = false) {
-          if (!this.reciting) return;
-          this.reciting = false;
-          if (this.speech) this.speech.stop();
-          if (this.recorder && this.recorder.state === 'recording') this.recorder.stop();
-          if (this.stream) this.stream.getTracks().forEach(t => t.stop());
+              toast(msg, type = 'info') {
+                const el = document.getElementById('toastAlert');
+                const ele = document.querySelector('.toast-main-text');
+                ele.innerText = msg;
+                el.className = `toast align-items-center text-white border-0 toast-custom bg-${type}`;
+                new bootstrap.Toast(el).show();
+              }
 
-          document.getElementById('start-btn').disabled = false;
-          document.getElementById('finish-btn').disabled = true;
-          document.getElementById('progress-info').style.display = 'none';
+              setActive(num) {
+                // Note the change here to target spans
+                document.querySelectorAll('.ayah-span.active-ayah').forEach(e => e.classList.remove('active-ayah'));
+                document.querySelectorAll('.ayah-span').forEach(e => e.classList.add('passive-ayah'));
+                const el = document.getElementById(`ayah-span-${num}`);
+                if (el) {
+                  el.classList.add('active-ayah');
+                  el.scrollIntoView({ behavior: 'smooth', block: 'center' }); // Scroll to the active Ayah
+                  this.current = num;
+                  document.getElementById('ayah-progress').innerText = `Ayah ${num}`;
+                }
+              }
 
-          this.toast(done ? '🎉 Alhamdulillah! Surah completed!' : '⏸️ Session finished', done ? 'success' : 'info');
-      setTimeout(() => {
-            dataPlotter(correctWords, totalWords - correctWords);
-            document.querySelector("#chart").classList.remove("hidden");
-          }, 4500);
-        }
-      };
-      const manager = new Manager();
-      document.addEventListener('DOMContentLoaded', () => manager.setActive(1));
+              initSpeech() {
+                const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+                if (!SR) {
+                  this.toast('Speech recognition not supported', 'danger');
+                  return null;
+                }
+
+                const r = new SR();
+                r.continuous = true;
+                r.interimResults = true;
+                r.lang = 'ar-SA';
+
+                r.onresult = (e) => {
+                  let interim = '';
+                  for (let i = e.resultIndex; i < e.results.length; i++) {
+                    if (e.results[i].isFinal) {
+                      this.transcript += e.results[i][0].transcript + ' ';
+                    }
+                    interim += e.results[i][0].transcript;
+                  }
+                };
+
+                r.onend = () => { if (this.reciting) r.start(); };
+                return r;
+              }
+
+              processAyah() {
+                if (!this.reciting || this.recorder.state !== 'recording') return;
+
+                this.speech.stop();
+                this.recorder.stop();
+
+                this.recorder.onstop = () => {
+                  const blob = new Blob(this.chunks, { type: 'audio/webm' });
+                  if (blob.size < 500) {
+                    this.next();
+                    return;
+                  }
+
+                  const text = this.surah[this.current].text_harkat;
+                  this.queue.add(this.current, blob, text);
+                  this.queue.updateStats();
+                  this.next();
+                };
+              }
+
+              next() {
+                const n = parseInt(this.current) + 1;
+                if (this.surah[n]) {
+                  this.current = n;
+                  this.startAyah();
+                } else {
+                  this.finish(true);
+                }
+              }
+
+              startAyah() {
+                if (!this.reciting) return;
+                this.transcript = '';
+                this.chunks = [];
+                this.setActive(this.current);
+                this.toast(`🎙️ Ayah ${this.current} - Recite now`, 'info');
+                if (this.recorder.state === 'inactive') this.recorder.start();
+                this.speech.start();
+              }
+
+              async start() {
+                try {
+                  this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                  this.reciting = true;
+                  this.recorder = new MediaRecorder(this.stream, { mimeType: 'audio/webm' });
+                  this.recorder.ondataavailable = (e) => { if (e.data.size > 0) this.chunks.push(e.data); };
+
+                  this.speech = this.initSpeech();
+                  if (!this.speech) { this.reciting = false; return; }
+
+                  this.speech.onresult = (e) => {
+                    let interim = '';
+                    for (let i = e.resultIndex; i < e.results.length; i++) {
+                      if (e.results[i].isFinal) this.transcript += e.results[i][0].transcript + ' ';
+                      interim += e.results[i][0].transcript;
+                    }
+
+                    const end = this.surah[this.current]?.end_word_simple;
+                    const words = (this.transcript + interim).trim().split(/\s+/);
+                    const last = words[words.length - 1];
+                    if (end && last && last.includes(end)) {
+                      this.processAyah();
+                    }
+                  };
+
+                  document.getElementById('start-btn').disabled = true;
+                  document.getElementById('finish-btn').disabled = false;
+                  document.getElementById('progress-info').style.display = 'block';
+                  this.startAyah();
+                } catch (e) {
+                  this.toast('🎤 Microphone access denied', 'danger');
+                }
+              }
+
+              finish(done = false) {
+                if (!this.reciting) return;
+                this.reciting = false;
+                if (this.speech) this.speech.stop();
+                if (this.recorder && this.recorder.state === 'recording') this.recorder.stop();
+                if (this.stream) this.stream.getTracks().forEach(t => t.stop());
+
+                document.querySelectorAll('.ayah-span.active-ayah').forEach(e => e.classList.remove('active-ayah'));
+                document.getElementById('start-btn').disabled = false;
+                document.getElementById('finish-btn').disabled = true;
+                document.getElementById('progress-info').style.display = 'none';
+
+                this.toast(done ? '🎉 Alhamdulillah! Surah completed!' : '⏸️ Session finished', done ? 'success' : 'info');
+            setTimeout(() => {
+                  dataPlotter(correctWords, totalWords - correctWords);
+                  document.querySelector("#chart").classList.remove("hidden");
+                }, 4500);
+              }
+            };
+            const manager = new Manager();
+            document.addEventListener('DOMContentLoaded', () => manager.setActive(1));
     </script>
   </body>
 </html>
