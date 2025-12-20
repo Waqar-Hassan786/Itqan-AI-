@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes. css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>Tajweed Rules - قرآن کریم کی تجوید کے قواعد</title>
+  <style>
+    .urdu-text {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      direction: rtl;
+      text-align: right;
+    }
+    .arabic-text {
+      font-family: 'Traditional Arabic', 'Arabic Typesetting', serif;
+      font-size: 1.2em;
+    }
+    .smooth-transition {
+      transition: all 0.3s ease-in-out;
+    }
+    /* Custom alert styles for better visibility */
+    .alert-izhaar {
+      background-color: #1e3a5f;
+      border: 2px solid #3b82f6;
+    }
+    .alert-ikhfaa {
+      background-color: #713f12;
+      border: 2px solid #f59e0b;
+    }
+    .arabic-highlight {
+      color: #10b981;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body class="w-full min-h-screen flex flex-col justify-start items-center p-4 md:p-8 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-gray-300 text-lg">
+  
+  <!-- Language Toggle Button -->
+  <div class="w-full max-w-6xl flex justify-end mb-4">
+    <div class="dropdown dropdown-end">
+      <label tabindex="0" class="btn btn-primary m-1">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+        </svg>
+        <span id="languageLabel">Language</span>
+      </label>
+      <ul tabindex="0" class="dropdown-content menu p-2 shadow-lg bg-base-200 rounded-box w-52">
+        <li><a onclick="switchLanguage('en')" class="text-lg">🇬🇧 English</a></li>
+        <li><a onclick="switchLanguage('ur')" class="text-lg urdu-text">🇵🇰 اردو</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- English Content -->
+  <div id="english-content" class="w-full max-w-6xl smooth-transition">
+    <div class="text-center mb-8">
+      <h1 class="text-4xl md:text-5xl font-bold text-white p-4 bg-gradient-to-r from-green-600 to-emerald-500 rounded-lg shadow-xl mb-4">
+        What is Tajweed?  
+      </h1>
+      <h2 class="text-2xl md:text-3xl font-semibold text-emerald-400">
+        A Comprehensive Guide to Quran Tajweed Rules
+      </h2>
+    </div>
+
+    <main class="w-full space-y-8">
+      <!-- Introduction -->
+      <section class="card bg-gray-700/50 shadow-xl backdrop-blur-sm border border-gray-600">
+        <div class="card-body">
+          <p class="text-lg leading-relaxed">
+            As Tajweed means betterment of the Qur'anic recitation, the purpose of
+            Tajweed is to preserve the recitation of the Holy Qur'an from mistakes
+            to guarantee the readers and the reciters integrity of pronunciation.
+            Reading the Qur'an for Muslims is a great worship.  Muslims should avoid
+            making linguistic or phonetic errors while reading the Qur'an. 
+            Therefore, Tajweed became an indispensable science in Islam.  Here, we
+            will introduce basic Tajweed rules for beginners.
+          </p>
+        </div>
+      </section>
+
+      <!-- What is Tajweed -->
+      <section class="card bg-gray-700/50 shadow-xl backdrop-blur-sm border border-gray-600">
+        <div class="card-body">
+          <h3 class="card-title text-2xl md: text-3xl text-emerald-400 mb-4">
+            <span class="badge badge-primary badge-lg mr-3">1</span>
+            What is Tajweed? 
+          </h3>
+          <p class="leading-relaxed">
+            Tajweed <span class="text-green-400 arabic-text">تَجۡوِيد</span> is an Arabic word that means "betterment".  It could
+            be defined as "the Islamic art of beautifying one's recitation of the
+            Holy Qur'an".  The applied Tajweed meaning is to articulate every
+            letter correctly from its articulation point and to give the letter
+            its rights and dues of characteristics.
+          </p>
+        </div>
+      </section>
+
+      <!-- Important Tajweed Rules -->
+      <section class="card bg-gray-700/50 shadow-xl backdrop-blur-sm border border-gray-600">
+        <div class="card-body">
+          <h3 class="card-title text-2xl md:text-3xl text-emerald-400 mb-4">
+            <span class="badge badge-primary badge-lg mr-3">2</span>
+            Important Tajweed Rules of the Quran
+          </h3>
+          <p class="leading-relaxed mb-4">
+            It's important to know the rules of Tajweed to properly recite the
+            Quran. There are so many Tajweed rules.  These rules could be
+            classified as below:
+          </p>
+          <ul class="list-disc list-inside space-y-2 ml-4">
+            <li class="text-gray-300">The articulation points related to each letter. </li>
+            <li class="text-gray-300">The fixed characteristics that never leave each letter.</li>
+            <li class="text-gray-300">The changeable characteristics that may occur to each letter.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Noon Sakinah and Tanween -->
+      <section class="card bg-gray-700/50 shadow-xl backdrop-blur-sm border border-gray-600">
+        <div class="card-body">
+          <h4 class="card-title text-2xl md:text-3xl text-emerald-400 mb-4">
+            <span class="badge badge-secondary badge-lg mr-3">3</span>
+            Noon Sakinah and Tanween
+          </h4>
+          <p class="leading-relaxed mb-4">
+            Among the most Tajweed rules in Arabic are the Noon Sakinah and Tanween.  Both are important concepts in the
+            Arabic language phonology. 
+            Noon Sakinah refers to the letter "noon" <span class="text-green-400 arabic-text">(ن)</span> when it is signed with Sukūn, which means that it is
+            not followed by a vowel. This means that the letter is pronounced with a complete pause or stop of the sound.
+          </p>
+          <p class="leading-relaxed mb-4">
+            Tanween refers to a special diacritic sign that could be added to the end of a noun to indicate that it is
+            indefinite (equivalent to "a" or "an" in English).
+          </p>
+          <div class="bg-gray-800 p-4 rounded-lg mt-4">
+            <p class="font-semibold text-emerald-400 mb-3">Three types of Tanween:</p>
+            <ul class="list-disc list-inside space-y-2 ml-4">
+              <li class="text-gray-300">Tanween-Fat-ha <span class="text-green-400 arabic-text">(ً)</span> for the sound "'an"</li>
+              <li class="text-gray-300">Tanween-Kasra <span class="text-green-400 arabic-text">(ٍ)</span> for the sound "'in"</li>
+              <li class="text-gray-300">Tanween-Damma <span class="text-green-400 arabic-text">(ٌ)</span> for the sound "'un"</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Izhaar -->
+      <section class="card bg-gray-700/50 shadow-xl backdrop-blur-sm border border-gray-600">
+        <div class="card-body">
+          <h4 class="card-title text-2xl md:text-3xl text-emerald-400 mb-4">
+            <span class="badge badge-accent badge-lg mr-3">4</span>
+            What is Izhaar (Iđhhār)?
+          </h4>
+          <p class="leading-relaxed mb-4">
+            Iđhhār <span class="arabic-highlight arabic-text">إظۡهار</span> means to make clear or obvious. 
+            It's the main original characteristic of Arabic letters. It may occur in the Noon Sakinah or Tanween in some
+            cases. 
+          </p>
+          <div class="alert alert-izhaar shadow-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="stroke-current shrink-0 w-6 h-6 text-blue-400"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <div class="text-white">
+              <h4 class="font-bold text-blue-300">How to pronounce Izhaar:</h4>
+              <p>If the letters <span class="arabic-highlight arabic-text text-xl">[ء ه ع ح غ خ]</span> fall after the Noon Sakinah or Tanween, the sound should be pronounced clearly and distinctly. </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Idghaam -->
+      <section class="card bg-gray-700/50 shadow-xl backdrop-blur-sm border border-gray-600">
+        <div class="card-body">
+          <h4 class="card-title text-2xl md:text-3xl text-emerald-400 mb-4">
+            <span class="badge badge-accent badge-lg mr-3">5</span>
+            What is Idghaam? 
+          </h4>
+          <p class="leading-relaxed mb-4">
+            Idgham <span class="text-green-400 arabic-text">إدۡغَام</span> means to merge.  It refers to the merging of certain Arabic letters and vowel sounds when reciting the Quran.
+          </p>
+          <p class="leading-relaxed mb-4">
+            Idgham occurs when a Noon Sakinah or Tanween is followed by any letter of (Noon, Meem, Yaa, Waaw, Raa, or Lam).
+          </p>
+          <div class="bg-gray-800 p-4 rounded-lg mt-4">
+            <p class="font-semibold text-emerald-400 mb-3">Two types of Idghaam:</p>
+            <ul class="list-disc list-inside space-y-2 ml-4">
+              <li class="text-gray-300">Idghaam with Ghunnah</li>
+              <li class="text-gray-300">Idghaam without Ghunnah</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Iqlaab -->
+      <section class="card bg-gray-700/50 shadow-xl backdrop-blur-sm border border-gray-600">
+        <div class="card-body">
+          <h4 class="card-title text-2xl md:text-3xl text-emerald-400 mb-4">
+            <span class="badge badge-accent badge-lg mr-3">6</span>
+            What is Iqlaab?
+          </h4>
+          <p class="leading-relaxed mb-4">
+            Iqlāb <span class="text-green-400 arabic-text">إقلاب</span> means to substitute the sound of a Noon Sakinah or Tanween with the sound of a Meem when it is followed by a Ba. 
+          </p>
+          <p class="leading-relaxed">
+            The sound of the Noon Sakinah or Tanween is converted to the sound of the letter Meem due to the
+            presence of Ba' afterwards.  There is a disagreement among scholars about hiding (Ikhfaa) the Meem resulting from the Iqlab case.
+          </p>
+        </div>
+      </section>
+
+      <!-- Ikhfaa -->
+      <section class="card bg-gray-700/50 shadow-xl backdrop-blur-sm border border-gray-600">
+        <div class="card-body">
+          <h4 class="card-title text-2xl md:text-3xl text-emerald-400 mb-4">
+            <span class="badge badge-accent badge-lg mr-3">7</span>
+            What is Ikhfaa? 
+          </h4>
+          <p class="leading-relaxed mb-4">
+            Ikhfaa <span class="arabic-highlight arabic-text">إخفاء</span> means hiding or concealment. 
+            It's the last of the four rules of tajweed related to the Noon Sakinah or Tanween.
+          </p>
+          <p class="leading-relaxed mb-4">
+            It means to hide any of the Noon Sakinah or Tanween when they are followed by one of the other 16 Arabic letters.
+          </p>
+          <div class="alert alert-ikhfaa shadow-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6 text-amber-400" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+            <div class="text-white">
+              <h4 class="font-bold text-amber-300">Ikhfaa Letters:</h4>
+              <p class="arabic-highlight arabic-text text-xl mt-2">(ت – ث ج – د – ذ - ز – س – ش – ص – ض - ط – ظ – ف – ق – ك)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Noon and Meem Mushaddadah -->
+      <section class="card bg-gray-700/50 shadow-xl backdrop-blur-sm border border-gray-600">
+        <div class="card-body">
+          <h4 class="card-title text-2xl md:text-3xl text-emerald-400 mb-4">
+            <span class="badge badge-accent badge-lg mr-3">8</span>
+            Noon and Meem Mushaddadah
+          </h4>
+          <p class="leading-relaxed mb-4">
+            Noon Mushaddadah <span class="text-green-400 arabic-text">النون المشددة</span> refers to a Noon letter that has a Shaddah diacritic sign <span class="text-green-400 arabic-text">(ــّـ)</span> on it.
+          </p>
+          <p class="leading-relaxed mb-4">
+            Meem Mushaddadah <span class="text-green-400 arabic-text">الميم المشددة</span> refers to a Meem letter that has a Shaddah diacritic sign <span class="text-green-400 arabic-text">(ــّـ)</span> on it.
+          </p>
+          <div class="alert alert-success">
+            <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <span>Doubling Noon and Meem produces the beautiful sound of <strong>Gunnah</strong>. </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Qalqalah -->
+      <section class="card bg-gray-700/50 shadow-xl backdrop-blur-sm border border-gray-600">
+        <div class="card-body">
+          <h4 class="card-title text-2xl md:text-3xl text-emerald-400 mb-4">
+            <span class="badge badge-accent badge-lg mr-3">9</span>
+            What is Qalqalah? 
+          </h4>
+          <p class="leading-relaxed mb-4">
+            The Qalqalah <span class="text-green-400 arabic-text">القلقلة</span> occurs when any of the five letters <span class="text-green-400 arabic-text text-2xl">(ق ط ب ج د)</span> has a sukoon.  
+          </p>
+          <p class="leading-relaxed mb-4">
+            They should be pronounced in a specific way known as "echoing" or "vibration".  
+          </p>
+          <div class="bg-gray-800 p-4 rounded-lg mt-4">
+            <ul class="list-disc list-inside space-y-2 ml-4">
+              <li class="text-gray-300">In the middle of a word:  pronounced with a <strong>light bouncing</strong> sound</li>
+              <li class="text-gray-300">At the end of a word: pronounced with a <strong>heavy bouncing</strong> sound</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-12 text-center py-8 border-t border-gray-700">
+      <p class="text-gray-400">May Allah make it easy for us to learn and apply Tajweed rules.  Ameen.</p>
+    </footer>
+  </div>
+
+  <!-- Urdu Content -->
+  <div id="urdu-content" class="w-full max-w-6xl smooth-transition hidden urdu-text">
+    <div class="text-center mb-8">
+      <h1 class="text-4xl md:text-4xl font-bold text-white p-6 bg-gradient-to-r from-green-600 to-emerald-500 rounded-lg shadow-xl mb-4">
+        تجوید کیا ہے؟
+      </h1>
+      <h2 class="text-2xl md:text-2xl font-semibold text-emerald-400 mt-2">
+        قرآن کریم کی تجوید کے قواعد کی مکمل رہنمائی
+      </h2>
+    </div>
+
+    <main class="w-full space-y-8">
+      <!-- تعارف -->
+      <section class="card bg-gray-700/50 shadow-xl backdrop-blur-sm border border-gray-600">
+        <div class="card-body">
+          <p class="text-lg leading-loose">
+            تجوید کا مطلب قرآن کریم کی تلاوت کو بہتر بنانا ہے۔ تجوید کا مقصد قرآن پاک کی تلاوت کو غلطیوں سے محفوظ رکھنا اور تلاوت کرنے والوں کے لیے درست تلفظ کی ضمانت دینا ہے۔ مسلمانوں کے لیے قرآن مجید کی تلاوت ایک عظیم عبادت ہے۔ مسلمانوں کو قرآن پڑھتے وقت لسانی یا صوتی غلطیوں سے بچنا چاہیے۔ لہٰذا تجوید اسلام میں ایک ناگزیر علم بن گیا۔ یہاں، ہم ابتدائی افراد کے لیے تجوید کے بنیادی قواعد متعارف کرائیں گے۔
+          </p>
+        </div>
+      </section>
+
+      <!-- تجوید کیا ہے -->
+      <section class="card bg-gray-700/50 shadow-xl backdrop-blur-sm border border-gray-600">
+        <div class="card-body">
+          <h3 class="card-title text-2xl md: text-3xl text-emerald-400 mb-4">
+            <span class="badge badge-primary badge-lg ml-3">۱</span>
+            تجوید کیا ہے؟
+          </h3>
+          <p class="leading-loose">
+            تجوید <span class="text-green-400 arabic-text">تَجۡوِيد</span> ایک عربی لفظ ہے جس کا مطلب "بہتری" ہے۔ اسے "قرآن مجید کی تلاوت کو خوبصورت بنانے کا اسلامی فن" کے طور پر بیان کیا جا سکتا ہے۔ تجوید کے عملی معنی یہ ہیں کہ ہر حرف کو اس کے مخرج سے درست طریقے سے ادا کیا جائے اور حرف کو اس کے حقوق اور خصوصیات دی جائیں۔
+          </p>
+        </div>
+      </section>
+
+      <!-- تجوید کے اہم قواعد -->
+      <section class="card bg-gray-700/50 shadow-xl backdrop-blur-sm border border-gray-600">
+        <div class="card-body">
+          <h3 class="card-title text-2xl md:text-3xl text-emerald-400 mb-4">
+            <span class="badge badge-primary badge-lg ml-3">۲</span>
+            قرآن کریم کے تجوید کے اہم قواعد
+          </h3>
+          <p class="leading-loose mb-4">
+            قرآن کریم کی صحیح تلاوت کے لیے تجوید کے قواعد جاننا ضروری ہے۔ تجوید کے بہت سے قواعد ہیں۔ ان قواعد کو مندرجہ ذیل طریقے سے تقسیم کیا جا سکتا ہے: 
+          </p>
+          <ul class="list-disc list-inside space-y-2 mr-4">
+            <li class="text-gray-300">ہر حرف سے متعلق مخارج</li>
+            <li class="text-gray-300">وہ مستقل خصوصیات جو ہر حرف سے کبھی جدا نہیں ہوتیں</li>
+            <li class="text-gray-300">وہ تبدیل ہونے والی خصوصیات جو ہر حرف میں ہو سکتی ہیں</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- نون ساکن اور تنوین -->
+      <section class="card bg-gray-700/50 shadow-xl backdrop-blur-sm border border-gray-600">
+        <div class="card-body">
+          <h4 class="card-title text-2xl md:text-3xl text-emerald-400 mb-4">
+            <span class="badge badge-secondary badge-lg ml-3">۳</span>
+            نون ساکن اور تنوین
+          </h4>
+          <p class="leading-loose mb-4">
+            عربی زبان میں تجوید کے سب سے اہم قواعد میں نون ساکن اور تنوین ہیں۔ یہ دونوں عربی زبان کی صوتیات میں اہم تصورات ہیں۔ نون ساکن سے مراد حرف "نون" <span class="text-green-400 arabic-text">(ن)</span> ہے جب اس پر سکون کی علامت ہو، جس کا مطلب ہے کہ اس کے بعد کوئی حرکت نہیں آتی۔ اس کا مطلب یہ ہے کہ حرف کو آواز کی مکمل رکاوٹ یا توقف کے ساتھ ادا کیا جاتا ہے۔
+          </p>
+          <p class="leading-loose mb-4">
+            تنوین ایک خاص نشانی ہے جو کسی اسم کے آخر میں شامل کی جا سکتی ہے تاکہ یہ ظاہر ہو کہ وہ نکرہ ہے۔
+          </p>
+          <div class="bg-gray-800 p-4 rounded-lg mt-4">
+            <p class="font-semibold text-emerald-400 mb-3">تنوین کی تین قسمیں:</p>
+            <ul class="list-disc list-inside space-y-2 mr-4">
+              <li class="text-gray-300">تنوین فتحہ <span class="text-green-400 arabic-text">(ً)</span> آواز "اَن" کے لیے</li>
+              <li class="text-gray-300">تنوین کسرہ <span class="text-green-400 arabic-text">(ٍ)</span> آواز "اِن" کے لیے</li>
+              <li class="text-gray-300">تنوین ضمہ <span class="text-green-400 arabic-text">(ٌ)</span> آواز "اُن" کے لیے</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- اظہار -->
+      <section class="card bg-gray-700/50 shadow-xl backdrop-blur-sm border border-gray-600">
+        <div class="card-body">
+          <h4 class="card-title text-2xl md:text-3xl text-emerald-400 mb-4">
+            <span class="badge badge-accent badge-lg ml-3">۴</span>
+            اظہار کیا ہے؟
+          </h4>
+          <p class="leading-loose mb-4">
+            اظہار <span class="arabic-highlight arabic-text">إظۡهار</span> کا مطلب واضح یا ظاہر کرنا ہے۔ یہ عربی حروف کی بنیادی اصل خصوصیت ہے۔ یہ نون ساکن یا تنوین میں بعض صورتوں میں ہو سکتا ہے۔
+          </p>
+          <div class="alert alert-izhaar shadow-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="stroke-current shrink-0 w-6 h-6 text-blue-400"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <div class="text-white">
+              <h4 class="font-bold text-blue-300">اظہار کا تلفظ کیسے کریں:</h4>
+              <p>اگر نون ساکن یا تنوین کے بعد یہ حروف <span class="arabic-highlight arabic-text text-xl">[ء ه ع ح غ خ]</span> آئیں تو آواز کو واضح اور الگ طریقے سے ادا کرنا چاہیے۔</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ادغام -->
+      <section class="card bg-gray-700/50 shadow-xl backdrop-blur-sm border border-gray-600">
+        <div class="card-body">
+          <h4 class="card-title text-2xl md:text-3xl text-emerald-400 mb-4">
+            <span class="badge badge-accent badge-lg ml-3">۵</span>
+            ادغام کیا ہے؟
+          </h4>
+          <p class="leading-loose mb-4">
+            ادغام <span class="text-green-400 arabic-text">إدۡغَام</span> کا مطلب ملانا ہے۔ یہ قرآن کریم کی تلاوت کرتے وقت بعض عربی حروف اور حرکات کی آوازوں کو ملانے سے متعلق ہے۔
+          </p>
+          <p class="leading-loose mb-4">
+            ادغام اس وقت ہوتا ہے جب نون ساکن یا تنوین کے بعد ان میں سے کوئی حرف (نون، میم، یا، واؤ، را، یا لام) آئے۔
+          </p>
+          <div class="bg-gray-800 p-4 rounded-lg mt-4">
+            <p class="font-semibold text-emerald-400 mb-3">ادغام کی دو قسمیں:</p>
+            <ul class="list-disc list-inside space-y-2 mr-4">
+              <li class="text-gray-300">ادغام بغنہ</li>
+              <li class="text-gray-300">ادغام بغیر غنہ</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- اقلاب -->
+      <section class="card bg-gray-700/50 shadow-xl backdrop-blur-sm border border-gray-600">
+        <div class="card-body">
+          <h4 class="card-title text-2xl md:text-3xl text-emerald-400 mb-4">
+            <span class="badge badge-accent badge-lg ml-3">۶</span>
+            اقلاب کیا ہے؟
+          </h4>
+          <p class="leading-loose mb-4">
+            اقلاب <span class="text-green-400 arabic-text">إقلاب</span> کا مطلب نون ساکن یا تنوین کی آواز کو میم کی آواز میں بدلنا ہے جب اس کے بعد با آئے۔
+          </p>
+          <p class="leading-loose">
+            نون ساکن یا تنوین کی آواز حرف میم کی آواز میں تبدیل ہو جاتی ہے کیونکہ اس کے بعد با آتا ہے۔ علماء کے درمیان اقلاب سے پیدا ہونے والے میم کو چھپانے (اخفاء) کے بارے میں اختلاف ہے۔
+          </p>
+        </div>
+      </section>
+
+      <!-- اخفاء -->
+      <section class="card bg-gray-700/50 shadow-xl backdrop-blur-sm border border-gray-600">
+        <div class="card-body">
+          <h4 class="card-title text-2xl md:text-3xl text-emerald-400 mb-4">
+            <span class="badge badge-accent badge-lg ml-3">۷</span>
+            اخفاء کیا ہے؟
+          </h4>
+          <p class="leading-loose mb-4">
+            اخفاء <span class="arabic-highlight arabic-text">إخفاء</span> کا مطلب چھپانا یا پوشیدگی ہے۔ یہ نون ساکن یا تنوین سے متعلق تجوید کے چار قواعد میں سے آخری ہے۔
+          </p>
+          <p class="leading-loose mb-4">
+            اس کا مطلب یہ ہے کہ نون ساکن یا تنوین کو چھپایا جائے جب ان کے بعد دیگر 16 عربی حروف میں سے کوئی ایک آئے۔
+          </p>
+          <div class="alert alert-ikhfaa shadow-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6 text-amber-400" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+            <div class="text-white">
+              <h4 class="font-bold text-amber-300">اخفاء کے حروف:</h4>
+              <p class="arabic-highlight arabic-text text-xl mt-2">(ت – ث ج – د – ذ - ز – س – ش – ص – ض - ط – ظ – ف – ق – ك)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- نون اور میم مشدد -->
+      <section class="card bg-gray-700/50 shadow-xl backdrop-blur-sm border border-gray-600">
+        <div class="card-body">
+          <h4 class="card-title text-2xl md:text-3xl text-emerald-400 mb-4">
+            <span class="badge badge-accent badge-lg ml-3">۸</span>
+            نون اور میم مشدد
+          </h4>
+          <p class="leading-loose mb-4">
+            نون مشددہ <span class="text-green-400 arabic-text">النون المشددة</span> سے مراد وہ نون ہے جس پر شدہ کی علامت <span class="text-green-400 arabic-text">(ــّـ)</span> ہو۔
+          </p>
+          <p class="leading-loose mb-4">
+            میم مشددہ <span class="text-green-400 arabic-text">الميم المشددة</span> سے مراد وہ میم ہے جس پر شدہ کی علامت <span class="text-green-400 arabic-text">(ــّـ)</span> ہو۔
+          </p>
+          <div class="alert alert-success">
+            <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <span>نون اور میم کو دوہرانے سے <strong>غنہ</strong> کی خوبصورت آواز پیدا ہوتی ہے۔</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- قلقلہ -->
+      <section class="card bg-gray-700/50 shadow-xl backdrop-blur-sm border border-gray-600">
+        <div class="card-body">
+          <h4 class="card-title text-2xl md:text-3xl text-emerald-400 mb-4">
+            <span class="badge badge-accent badge-lg ml-3">۹</span>
+            قلقلہ کیا ہے؟
+          </h4>
+          <p class="leading-loose mb-4">
+            قلقلہ <span class="text-green-400 arabic-text">القلقلة</span> اس وقت ہوتا ہے جب ان پانچ حروف <span class="text-green-400 arabic-text text-2xl">(ق ط ب ج د)</span> میں سے کسی پر سکون ہو۔
+          </p>
+          <p class="leading-loose mb-4">
+            انہیں ایک خاص طریقے سے ادا کرنا چاہیے جسے "گونج" یا "لرزش" کہا جاتا ہے۔
+          </p>
+          <div class="bg-gray-800 p-4 rounded-lg mt-4">
+            <ul class="list-disc list-inside space-y-2 mr-4">
+              <li class="text-gray-300">لفظ کے بیچ میں:  <strong>ہلکی اچھلتی</strong> آواز کے ساتھ ادا کیا جاتا ہے</li>
+              <li class="text-gray-300">لفظ کے آخر میں: <strong>بھاری اچھلتی</strong> آواز کے ساتھ ادا کیا جاتا ہے</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-12 text-center py-8 border-t border-gray-700">
+      <p class="text-gray-400">اللہ تعالیٰ ہمیں تجوید کے قواعد سیکھنے اور ان پر عمل کرنے کی توفیق عطا فرمائے۔ آمین۔</p>
+    </footer>
+  </div>
+
+  <script>
+    function switchLanguage(lang) {
+      const englishContent = document.getElementById('english-content');
+      const urduContent = document.getElementById('urdu-content');
+      const htmlElement = document.documentElement;
+      const languageLabel = document.getElementById('languageLabel');
+
+      if (lang === 'ur') {
+        englishContent. classList.add('hidden');
+        urduContent.classList.remove('hidden');
+        htmlElement.setAttribute('lang', 'ur');
+        htmlElement.setAttribute('dir', 'rtl');
+        languageLabel.textContent = 'زبان';
+      } else {
+        urduContent.classList.add('hidden');
+        englishContent.classList.remove('hidden');
+        htmlElement.setAttribute('lang', 'en');
+        htmlElement.setAttribute('dir', 'ltr');
+        languageLabel.textContent = 'Language';
+      }
+    }
+
+    // Add smooth scroll behavior
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
